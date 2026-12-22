@@ -1,24 +1,117 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import Testimonials from '../components/Testimonials.astro';
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Testimonials from "../components/Testimonials.astro";
+
 const blocks = [
-  ['Cyprus Best movers and storage company is Our Mission.', 'Since we started almost 10 years ago, we established a reputation offering expert and dependable local moving services in Cyprus. In 2015 TPC Movers became a well-known provider in Moving and Relocation Logistics.', 'With a team of highly motivated professionals, we aim to create the best service value in the moving and transport industry.'],
-  ['Professionals', 'Moving means more than just moving boxes and furniture. It involves detailed planning, careful packing, and total dedication to the safety of your home and possessions.', 'TPC Movers will always go that “extra mile” to ensure our client’s welfare and 110% satisfaction.'],
-  ['Affordable Rates', 'For sure we are not the cheapest movers in Cyprus, but we offer the absolute best combination of price, value and quality.', 'We also offer a free consultation to help you develop a moving strategy that best suits your situation.'],
-  ['Creative Solutions', 'Our office supervisors, team leaders and trained movers will find the best solutions for any special requests or unexpected difficulties.', 'With disassembly and re-assembly, packing, storage and 3rd party services, we provide a complete package.'],
+  {
+    title: "Professionals",
+    image: "/images/company/2.jpg",
+    imageLeft: true,
+    grid: "lg:grid-cols-2 lg:gap-[30px]",
+    text: [
+      "Moving means more than just moving boxes and furniture. It involves detailed planning, careful packing, and total dedication to the safety of your home and your possessions.",
+      "Making sure anything related to the relocation was done as requested, correctly and in a timely manner, TPC Movers will always go ahead that “extra mile” to ensure our client’s welfare and 110% satisfaction. Our moving teams are amongst the most experienced around – experience that translates into a smoother, more organized, and completely worry-free moving day.",
+    ],
+  },
+  {
+    title: "Affordable Rates",
+    image: "/images/company/3.jpg",
+    imageLeft: false,
+    grid: "lg:grid-cols-2 lg:gap-[30px]",
+    text: [
+      "For sure we are not the cheapest movers in Cyprus, but we offer the absolute best combination of price, value, quality- and we can be certain that you’ll have an exceptional experience you’ll tell your friends. That means you knowing you’ll have fair costs, complete reliability, and excellent service from people who know what they are doing.",
+      "Because we fully embrace the principle of accountability in every aspect of our operation, you can be confident of getting free estimates that are fair and open.",
+      "We also offer a free consultation to help you develop a moving strategy that best suits your unique situation. And our obsession with customer service means we respond promptly to your needs and questions to ease any concerns over the moving process. TPC Movers aim to exceed your expectations.",
+      "Just contact us and start experiencing the difference our clients are talking about!",
+    ],
+  },
+  {
+    title: "Creative Solutions",
+    image: "/images/company/4.jpg",
+    imageLeft: true,
+    grid: "lg:grid-cols-[555px_1fr] lg:gap-10",
+    text: [
+      "TPC Movers office supervisors, experienced teams’ leaders, and our trained movers -will find the best solutions for any of your special requests or unexpected difficulties before or occurring during the moving process.",
+      "We’re obsessed with providing the best residential and commercial moving services that meet the diverse needs of homeowners and business owners alike, and have helped thousands of people like you make their move locally, nationally or internationally in complete confidence.",
+      "And with our range of services including disassembly and re-assembly, packing services and materials, long and short-term storage facilities and our 3rd part services- TPC Movers provides a complete package to make your move a sweet transition!",
+      "We really care about your relocation peace of mind!",
+    ],
+  },
 ];
+
 const reviews = [
-  ['Eleanor Murray','08, Mar 2023','I used their man&van service to help me move some furniture. The team were polite, friendly and always willing to help.'],
-  ['Julia Kiparina','31, May 2023','The guys do a very good job, quickly and efficiently! I would recommend them.'],
-  ['Lucia Rice','08, Mar 2023','I used tpc movers to help me with my move to Cyprus. Recommended 10/10'],
+  ["Eleanor Murray", "08, Mar 2023", "I used their man&van service to help me move some furniture and I'm really glad I did! The team were polite, friendly and always willing to help.", "facebook"],
+  ["Julia Kiparina", "31, May 2023", "The guys do a very good job, quickly and efficiently! I would recommend them and will contact them again for help! Thanks a lot! My best wishes!"],
+  ["Lucia Rice", "08, Mar 2023", "I used tpc movers to help me with my move to Cyprus. I was very pleased with the level of service I received. Recommended 10/10"],
 ];
 ---
+
 <Layout title="Company Overview">
-  <Hero title="Moving Made Simple, Reliable & Stress-Free!" text="Trusted for Over 10 Years – Expert Moving & Relocation Services in Cyprus & Beyond." image="/images/hero/company.jpg" button="Contact Us" />
-  {blocks.map(([title, a, b], i) => <section class="container-x grid items-center gap-8 pt-12 lg:grid-cols-2">
-    <div><h2 class="title mb-3">{title}</h2><p class="mb-3 text-lg text-muted">{a}</p><p class="text-lg text-muted">{b}</p></div>
-    <img src={`/images/company/${i + 1}.jpg`} alt={title} class:list={['w-full bg-soft p-5', i % 2 && 'lg:order-first']} />
-  </section>)}
-  <Testimonials title="We Love Our Clients And They Love Us" sub="" items={reviews} />
+  <Hero
+    title="Moving Made Simple, Reliable & Stress-Free!"
+    text="Trusted for Over 10 Years – Expert Moving & Relocation Services in Cyprus & Beyond. Let TPC Movers Handle Your Move with Care & Precision!"
+    image="/images/hero/company.jpg"
+    button=""
+    rating={false}
+  />
+
+  <!-- Mission -->
+  <section class="container-x grid items-center gap-8 pt-12 lg:grid-cols-2 lg:gap-[30px] lg:pt-[110px]">
+    <div>
+      <h2 class="text-2xl lg:text-[32px] lg:leading-[42px] font-bold">
+        Cyprus Best movers and storage company is Our Mission.
+      </h2>
+      <p class="mt-[15px] text-lg lg:text-[20px] leading-[30px] text-muted">
+        like one of our <strong class="font-semibold text-heading">customers</strong> spoiled us!
+      </p>
+
+      <div class="mt-[24px]">
+        <div class="relative flex items-start gap-5 pb-[33px]">
+          <span class="absolute left-[30px] top-[60px] bottom-0 w-px bg-line" aria-hidden="true"></span>
+          <span class="flex size-[60px] shrink-0 items-center justify-center rounded-full bg-heading">
+            <svg width="26" height="30" viewBox="0 0 26 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M23.8366 4.8902L13.5516 0.151448L13.3922 0.0876984C12.932 -0.0292328 12.4499 -0.0292328 11.9897 0.0876984L11.8304 0.151448L1.54536 4.8902C1.05956 5.11387 0.652588 5.47898 0.377705 5.93775C0.102822 6.39652 -0.0271723 6.92758 0.00473168 7.46145L0.365982 13.4964C0.570982 16.9676 1.75859 20.3089 3.79031 23.1307C5.82203 25.9525 8.61412 28.1386 11.841 29.4339C12.1114 29.5557 12.405 29.6173 12.7016 29.6146C12.9835 29.6189 13.2629 29.5609 13.5197 29.4446C16.7506 28.1524 19.5471 25.9677 21.5828 23.1456C23.6184 20.3236 24.8092 16.9806 25.016 13.5071L25.3772 7.47207C25.4113 6.93646 25.2824 6.40307 25.0074 5.94218C24.7324 5.4813 24.3242 5.11453 23.8366 4.8902ZM18.2691 12.3277L12.5954 18.7027C12.5031 18.8083 12.3907 18.8946 12.2649 18.9566C12.1391 19.0186 12.0022 19.0551 11.8622 19.0639H11.8091C11.5421 19.0659 11.2842 18.9673 11.0866 18.7877L7.18723 15.1964C6.98011 15.0048 6.8576 14.7388 6.84664 14.4568C6.83568 14.1749 6.93718 13.9001 7.12879 13.693C7.32041 13.4859 7.58646 13.3634 7.86841 13.3524C8.15036 13.3415 8.42511 13.443 8.63223 13.6346L11.7347 16.4927L16.6754 10.9252C16.865 10.7278 17.1236 10.6111 17.3971 10.5997C17.6706 10.5882 17.938 10.6827 18.1436 10.8636C18.3491 11.0444 18.4769 11.2977 18.5002 11.5704C18.5236 11.8432 18.4408 12.1145 18.2691 12.3277Z" fill="white"/>
+            </svg>
+          </span>
+          <p class="text-base lg:text-lg leading-[28px] text-muted">
+            Since we started almost 10 years ago, we established a reputation offering expert and dependable local moving services in Cyprus. In 2015 we brought that experience and dedication to excellence, and TPC Movers become a well-known service provider in Moving and Relocation Logistics in Cyprus and International.
+          </p>
+        </div>
+
+        <div class="flex items-start gap-5">
+          <span class="flex size-[60px] shrink-0 items-center justify-center rounded-full bg-heading">
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M25.2748 21.9594C25.012 20.1734 24.1176 18.5407 22.7541 17.3576C21.3905 16.1745 19.6481 15.5193 17.8428 15.511H16.1603C14.3551 15.5193 12.6126 16.1745 11.2491 17.3576C9.88553 18.5407 8.99121 20.1734 8.72836 21.9594L7.92191 27.5982C7.89615 27.7805 7.91317 27.9663 7.97163 28.1408C8.03009 28.3154 8.12838 28.4739 8.25872 28.6039C8.57498 28.9202 10.5152 30.5331 17.0032 30.5331C23.4911 30.5331 25.4266 28.9265 25.7476 28.6039C25.878 28.4739 25.9762 28.3154 26.0347 28.1408C26.0932 27.9663 26.1102 27.7805 26.0844 27.5982L25.2748 21.9594ZM9.97915 16.3807C8.4509 17.7895 7.45654 19.6832 7.16448 21.7412L6.57941 25.7892C1.88303 25.7576 0.459881 24.0498 0.22269 23.702C0.131005 23.5756 0.0655761 23.4321 0.030269 23.28C-0.00503802 23.1279 -0.00950765 22.9703 0.0171242 22.8164L0.365004 20.8557C0.546254 19.8309 0.971931 18.865 1.60595 18.0398C2.23996 17.2146 3.06361 16.5544 4.00707 16.1152C4.95053 15.6761 5.98596 15.4709 7.02559 15.5171C8.06521 15.5633 9.07837 15.8596 9.97915 16.3807ZM33.9829 22.8164C34.0095 22.9703 34.005 23.1279 33.9697 23.28C33.9344 23.4321 33.869 23.5756 33.7773 23.702C33.5401 24.0498 32.117 25.7576 27.4206 25.7892L26.8355 21.7412C26.5435 19.6832 25.5491 17.7895 24.0209 16.3807C24.9216 15.8596 25.9348 15.5633 26.9744 15.5171C28.014 15.4709 29.0495 15.6761 29.9929 16.1152C30.9364 16.5544 31.76 17.2146 32.3941 18.0398C33.0281 18.865 33.4538 19.8309 33.635 20.8557L33.9829 22.8164ZM10.248 12.9019C9.84992 13.4664 9.32151 13.9265 8.7076 14.243C8.0937 14.5596 7.41245 14.7234 6.72172 14.7203C6.0327 14.7203 5.35353 14.5566 4.7402 14.2426C4.12686 13.9286 3.59692 13.4734 3.19404 12.9144C2.79115 12.3555 2.52687 11.7088 2.42296 11.0276C2.31904 10.3465 2.37848 9.65037 2.59637 8.9967C2.81426 8.34303 3.18437 7.7505 3.67618 7.26793C4.168 6.78535 4.76745 6.42656 5.42514 6.22112C6.08283 6.01567 6.77992 5.96945 7.45898 6.08627C8.13803 6.20309 8.7796 6.4796 9.33083 6.89302C9.17228 7.51304 9.09259 8.15058 9.09363 8.79055C9.09484 10.2408 9.49413 11.6629 10.248 12.9019ZM31.6268 10.3718C31.6272 10.943 31.515 11.5086 31.2966 12.0364C31.0782 12.5642 30.7579 13.0437 30.3541 13.4476C29.9502 13.8515 29.4706 14.1718 28.9429 14.3902C28.4151 14.6085 27.8495 14.7207 27.2783 14.7203C26.5876 14.7234 25.9063 14.5596 25.2924 14.243C24.6785 13.9265 24.1501 13.4664 23.752 12.9019C24.5059 11.6629 24.9052 10.2408 24.9064 8.79055C24.9074 8.15058 24.8277 7.51304 24.6692 6.89302C25.3152 6.40848 26.0835 6.11341 26.8878 6.04089C27.6921 5.96836 28.5007 6.12125 29.223 6.4824C29.9453 6.84356 30.5528 7.39872 30.9773 8.08568C31.4019 8.77264 31.6268 9.56425 31.6268 10.3718Z" fill="white"/>
+              <path d="M17.0001 15.0234C20.275 15.0234 22.9299 12.3685 22.9299 9.09359C22.9299 5.81867 20.275 3.16382 17.0001 3.16382C13.7252 3.16382 11.0703 5.81867 11.0703 9.09359C11.0703 12.3685 13.7252 15.0234 17.0001 15.0234Z" fill="white"/>
+            </svg>
+          </span>
+          <p class="text-base lg:text-lg leading-[28px] text-muted">
+            With a team of highly motivated professionals being part of the organization and creating bonds around us -we strive and aim to create the best service value in moving and transport industry.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <img src="/images/company/1.jpg" alt="TPC Movers team" class="mx-auto" />
+  </section>
+
+  {blocks.map((b) => (
+    <section class:list={["container-x grid items-center gap-8 pt-12 lg:pt-[60px]", b.grid]}>
+      <div class:list={[b.imageLeft && "lg:order-last"]}>
+        <h2 class="mb-[20px] text-2xl lg:text-[32px] lg:leading-[32px] font-bold">{b.title}</h2>
+        <div class="space-y-[15px] text-base lg:text-[20px] leading-[30px] text-muted">
+          {b.text.map((t) => <p>{t}</p>)}
+        </div>
+      </div>
+
+      <img src={b.image} alt={b.title} class="mx-auto" />
+    </section>
+  ))}
+
+  <Testimonials
+    title="We Love Our Clients And They Love Us"
+    sub=""
+    items={reviews}
+  />
 </Layout>

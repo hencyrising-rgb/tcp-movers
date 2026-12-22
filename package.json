@@ -1,3 +1,1 @@
-{"name":"tpc-movers","type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},
-"dependencies":{"astro":"^5.0.0","tailwindcss":"^4.0.0","@tailwindcss/vite":"^4.0.0","swiper":"^11.0.0"},
-"overrides":{"vite":"^6.0.0"}}
+{"name":"tpc-movers","type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"@tailwindcss/vite":"^4.0.0","astro":"^5.0.0","leaflet":"^1.9.4","swiper":"^11.0.0","tailwindcss":"^4.0.0"},"overrides":{"vite":"^6.0.0"},"devDependencies":{"@types/leaflet":"^1.9.23"}}

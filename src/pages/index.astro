@@ -5,6 +5,7 @@ import ServiceCards from "../components/ServiceCards.astro";
 import ImageText from "../components/ImageText.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import { services } from "../data/site";
+import "leaflet/dist/leaflet.css";
 const van = [
   { label: 'Packing', pos: 'left-[1.9%] ' },
   { label: 'Loading', pos: 'left-[15%] ' },
@@ -21,7 +22,7 @@ const van = [
     image="/images/hero/home.jpg"
     button="Get a Free Quote Today!"
   />
-  <section class="section container-x">
+  <section class="section container-x pb-[80px] md:pb-[110px]">
     <h2 class="title text-center">
       Stress-Free Moving, Every Step of the Way.
     </h2>
@@ -109,7 +110,7 @@ const van = [
     Read More <span class="ml-[12px]">→</span>
   </a>
 </ImageText>
-  <section class="relative isolate mt-12 overflow-hidden lg:mt-[80px] lg:mb-[100px]">
+  <section class="relative isolate mt-[80px] md:mt-[110px] overflow-hidden">
   <!-- Heading and form -->
   <div class="container-x relative z-10 grid items-start gap-8 pb-8 lg:pointer-events-none lg:grid-cols-[1fr_593px] lg:pb-0">
     <div class="lg:pointer-events-auto lg:pt-[20px]">
@@ -127,11 +128,51 @@ const van = [
   </div>
 
   <!-- Map background -->
-  <iframe
-    title="TPC Movers location map"
-    loading="lazy"
-    src="https://www.openstreetmap.org/export/embed.html?bbox=32.70%2C34.85%2C33.60%2C35.25&layer=mapnik"
-    class="absolute inset-0 z-0 h-full w-full border-0 grayscale"
-  ></iframe>
+  <div
+    id="home-map"
+    class="home-map absolute inset-0 z-0 h-[716px] w-full bg-soft"
+    role="region"
+    aria-label="Interactive map of Cyprus"
+  ></div>
 </section>
 </Layout>
+
+<style>
+  .home-map :global(.leaflet-tile-pane) {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+
+  .home-map :global(.leaflet-control-attribution) {
+    background: rgb(255 255 255 / 60%);
+    font-size: 9px;
+  }
+</style>
+
+<script>
+  import L from "leaflet";
+
+  const mapElement = document.getElementById("home-map");
+  if (!mapElement) {
+    throw new Error("The homepage map container was not found.");
+  }
+
+  const map = L.map(mapElement, {
+    zoomControl: false,
+    scrollWheelZoom: false,
+  });
+
+  map.fitBounds(
+    [
+      [34.85, 32.7],
+      [35.25, 33.6],
+    ],
+    { animate: false },
+  );
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19,
+  }).addTo(map);
+</script>

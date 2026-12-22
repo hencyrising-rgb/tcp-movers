@@ -1,17 +1,73 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+
+const fields = [
+  { label: "Name", type: "text", placeholder: "Enter Your Name" },
+  { label: "Email Address", type: "email", placeholder: "Enter Email Address" },
+  { label: "Subject", type: "text", placeholder: "Enter Subject" },
+] as const;
+const input = "mt-[10px] block w-full border-2 border-line px-[13px] placeholder:text-[#9a9ca3]";
 ---
+
 <Layout title="Contact">
-  <Hero title="Let’s Make Your Move Easy!" text="Have questions or need a moving quote? Our team is ready to help! Get in touch for a smooth, stress-free move." image="/images/hero/contact.jpg" button="Get a Free Quote" />
-  <section class="section container-x text-center">
-    <h2 class="title">Get in Touch with Us</h2>
-    <p class="my-4 text-lg text-muted">Fill out the form below, and our team will reach out shortly to assist with your moving needs.</p>
-    <img src="/images/contact/map.jpg" alt="Map of Cyprus" class="h-[590px] w-full object-cover" />
-    <form class="card relative mx-auto -mt-80 max-w-[600px] p-5 md:p-9 text-left">
-      {['Name','Email Address','Subject'].map(f => <label class="mb-5 block">{f}<input name={f} required type={f.startsWith('Email') ? 'email' : 'text'} placeholder={`Enter ${f}`} class="mt-2 w-full border-2 border-line p-3" /></label>)}
-      <label class="block">Message<textarea name="Message" rows="4" required placeholder="Enter Message" class="mt-2 w-full border-2 border-line p-3"></textarea></label>
-      <div class="mt-8 text-center"><button class="btn">Send</button></div>
+  <Hero
+    title="Let’s Make Your Move Easy!"
+    text="Have questions or need a moving quote? Our team is ready to help! Get in touch for a smooth, stress-free move."
+    image="/images/hero/contact.jpg"
+    button="Get a Free Quote"
+    rating={false}
+  />
+
+  <section class="container-x section">
+    <div class="text-center">
+      <h2 class="text-2xl lg:text-[32px] lg:leading-[42px] font-semibold">Get in Touch with Us</h2>
+      <p class="mt-[15px] text-base lg:text-[20px] leading-[20px] text-muted">
+        Fill out the form below, and our team will reach out shortly to assist with your moving needs.
+      </p>
+    </div>
+
+    <div
+      id="contact-map"
+      role="region"
+      aria-label="Map of Cyprus"
+      class="relative z-0 mt-[35px] h-[360px] w-full lg:h-[590px] [&_.leaflet-tile-pane]:grayscale"
+    ></div>
+
+    <form class="relative z-10 mx-auto -mt-16 max-w-[603px] border-[6px] border-line bg-white p-5 md:p-[40px] lg:-mt-[324px]">
+      {fields.map((f) => (
+        <label class="mb-[20px] block text-base leading-[26px]">
+          {f.label}
+          <input name={f.label} type={f.type} required placeholder={f.placeholder} class:list={[input, "h-[48px]"]} />
+        </label>
+      ))}
+
+      <label class="block text-base leading-6">
+        Message
+        <textarea name="Message" required placeholder="Enter Message" class:list={[input, "h-[120px] resize-none py-[11px]"]}></textarea>
+      </label>
+
+      <div class="mt-[40px] text-center">
+        <button class="btn">Send</button>
+      </div>
     </form>
   </section>
 </Layout>
+
+<script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+
+  const map = L.map("contact-map", {
+    center: [35.04, 33.2],
+    zoom: 11.25,
+    zoomSnap: 0.25,
+    scrollWheelZoom: false,
+    zoomControl: false,
+  });
+
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+</script>

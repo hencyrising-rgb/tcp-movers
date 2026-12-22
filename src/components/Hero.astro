@@ -1,6 +1,6 @@
 ---
 import QuoteForm from './QuoteForm.astro';
-const { title, text, image, button = 'Let’s Talk!', form = false } = Astro.props;
+const { title, text, image, button = 'Let’s Talk!', form = false, rating = true } = Astro.props;
 ---
 <section class="relative overflow-hidden bg-heading text-white">
   <div
@@ -11,15 +11,18 @@ const { title, text, image, button = 'Let’s Talk!', form = false } = Astro.pro
   <img src={image} alt="" class="hidden w-full h-auto lg:block" />
 
   <div class="xl:absolute xl:inset-0 xl:flex xl:items-center">
-    <div class="hidden xl:block absolute inset-y-0 left-0 w-[44%] bg-heading [clip-path:ellipse(100%_110%_at_0%_50%)]"></div>
 
     <div class:list={['container-x relative grid items-center gap-8 pt-[190px] pb-6 sm:pt-[240px] sm:pb-8 lg:py-10 xl:py-2', form && 'lg:grid-cols-[1fr_390px]']}>
       <div class="max-w-[460px]">
         <h1 class="text-[26px] leading-[31px] font-bold sm:text-3xl sm:leading-tight lg:text-[42px] lg:leading-[60px]">{title}</h1>
         <p class="my-5 leading-7 lg:my-[25px]">{text}</p>
         <a href="/contact" class="btn !bg-white !text-heading">{button}</a>
-        <p class="mt-6 text-[16px] leading-[16px] lg:mt-[40px]"><img src="/images/icons/stars.svg" alt="5 stars" class="inline mr-[10px]" />4.9/5 (1,200+ Review)</p>
-        <p class="mt-[15px] text-[16px] leading-[16px]"><img src="/images/icons/google.svg" alt="Google" class="inline mr-[10px]" />Rated by over happy customers</p>
+        {rating && (
+          <>
+            <p class="mt-6 text-[16px] leading-[16px] lg:mt-[40px]"><img src="/images/icons/stars.svg" alt="5 stars" class="inline mr-[10px]" />4.9/5 (1,200+ Review)</p>
+            <p class="mt-[15px] text-[16px] leading-[16px]"><img src="/images/icons/google.svg" alt="Google" class="inline mr-[10px]" />Rated by over happy customers</p>
+          </>
+        )}
       </div>
       {form && <QuoteForm />}
     </div>
