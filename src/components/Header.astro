@@ -1,0 +1,319 @@
+---
+import { services } from "../data/site";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isServiceActive = services.some(
+  (service) => service.href.replace(/\/$/, "") === currentPath,
+);
+
+const navClass =
+  "relative rounded-md py-[12px] transition-all duration-300 hover:text-heading after:absolute after:bottom-1 after:left-4 after:h-[1px] after:w-0 after:bg-heading after:transition-all after:duration-300 hover:after:w-[calc(100%-2rem)]";
+
+const activeClass = " text-heading font-semibold";
+---
+
+<header class="relative z-50 bg-white">
+  <div class="container-x flex min-h-[120px] items-center justify-between gap-4 py-[15px]">
+    <!-- Logo -->
+    <a href="/">
+      <img
+        src="/images/logo.png"
+        alt="TPC Movers"
+        class="h-[90px] max-lg:h-14"
+      />
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="menu-btn"
+      class="lg:hidden flex flex-col justify-center gap-1.5 rounded-md p-3 transition-colors hover:bg-heading hover:[&>span]:bg-white"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-sidebar"
+    >
+      <span class="block h-0.5 w-7 bg-heading transition-colors"></span>
+      <span class="block h-0.5 w-7 bg-heading transition-colors"></span>
+      <span class="block h-0.5 w-7 bg-heading transition-colors"></span>
+    </button>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-[30px] text-[14px] md:text-[18px] md:leading-[18px] text-body">
+      <!-- Services -->
+      <details class="relative group">
+        <summary
+          class:list={[
+            navClass,
+            "cursor-pointer list-none",
+            isServiceActive && activeClass,
+          ]}
+        >
+          Services
+          <span class="ml-1 inline-block transition-transform duration-300 group-open:rotate-180">
+            <svg
+              width="12"
+              height="7"
+              viewBox="0 0 12 7"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <use xlink:href="#stroke0_533_241" fill="#0D1018" />
+              <mask
+                id="stroke1_533_241"
+                maskUnits="userSpaceOnUse"
+                x="-0.699219"
+                y="-0.699951"
+                width="13"
+                height="8"
+                fill="black"
+              >
+                <rect
+                  fill="white"
+                  x="-0.699219"
+                  y="-0.699951"
+                  width="13"
+                  height="8"
+                />
+                <use xlink:href="#stroke0_533_241" />
+              </mask>
+              <path
+                d="M6.14164 6.16585C6.04789 6.25949 5.92081 6.31208 5.78831 6.31208C5.65581 6.31208 5.52873 6.25949 5.43498 6.16585L0.434976 1.16585C0.346656 1.07107 0.298574 0.945707 0.300859 0.816173C0.303145 0.686639 0.355619 0.563048 0.447228 0.47144C0.538837 0.379831 0.662427 0.327356 0.791961 0.325071C0.921495 0.322785 1.04686 0.370867 1.14164 0.459187L5.78831 5.10585L10.435 0.459187C10.4808 0.410063 10.536 0.370661 10.5973 0.343333C10.6586 0.316006 10.7248 0.301311 10.792 0.300127C10.8591 0.298942 10.9258 0.311292 10.988 0.336439C11.0503 0.361586 11.1069 0.399016 11.1543 0.446495C11.2018 0.493974 11.2392 0.55053 11.2644 0.612789C11.2895 0.675048 11.3019 0.741734 11.3007 0.808869C11.2995 0.876004 11.2848 0.942213 11.2575 1.00355C11.2302 1.06488 11.1908 1.12008 11.1416 1.16585L6.14164 6.16585Z"
+                stroke-width="0.6"
+                stroke="#0D1018"
+                mask="url(#stroke1_533_241)"
+              />
+              <defs>
+                <path
+                  id="stroke0_533_241"
+                  d="M6.14164 6.16585C6.04789 6.25949 5.92081 6.31208 5.78831 6.31208C5.65581 6.31208 5.52873 6.25949 5.43498 6.16585L0.434976 1.16585C0.346656 1.07107 0.298574 0.945707 0.300859 0.816173C0.303145 0.686639 0.355619 0.563048 0.447228 0.47144C0.538837 0.379831 0.662427 0.327356 0.791961 0.325071C0.921495 0.322785 1.04686 0.370867 1.14164 0.459187L5.78831 5.10585L10.435 0.459187C10.4808 0.410063 10.536 0.370661 10.5973 0.343333C10.6586 0.316006 10.7248 0.301311 10.792 0.300127C10.8591 0.298942 10.9258 0.311292 10.988 0.336439C11.0503 0.361586 11.1069 0.399016 11.1543 0.446495C11.2018 0.493974 11.2392 0.55053 11.2644 0.612789C11.2895 0.675048 11.3019 0.741734 11.3007 0.808869C11.2995 0.876004 11.2848 0.942213 11.2575 1.00355C11.2302 1.06488 11.1908 1.12008 11.1416 1.16585L6.14164 6.16585Z"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                />
+              </defs>
+            </svg>
+          </span>
+        </summary>
+
+        <ul class="absolute top-full left-0 z-50 mt-2 w-72 rounded-md border border-line bg-white p-3 text-base shadow-lg">
+          {services.map((s) => {
+            const serviceActive = s.href.replace(/\/$/, "") === currentPath;
+
+            return (
+              <li>
+                <a
+                  href={s.href}
+                  aria-current={serviceActive ? "page" : undefined}
+                  class:list={[
+                    "block rounded-md px-3 py-2 transition-all duration-300 hover:bg-heading hover:text-white",
+                    serviceActive && activeClass,
+                  ]}
+                >
+                  {s.title}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+
+      <!-- Company Overview -->
+      <a
+        href="/company-overview"
+        aria-current={currentPath === "/company-overview" ? "page" : undefined}
+        class:list={[
+          navClass,
+          currentPath === "/company-overview" && activeClass,
+        ]}
+      >
+        Company Overview
+      </a>
+
+      <!-- Contact -->
+      <a
+        href="/contact"
+        aria-current={currentPath === "/contact" ? "page" : undefined}
+        class:list={[navClass, currentPath === "/contact" && activeClass]}
+      >
+        Contact
+      </a>
+    </nav>
+
+    <!-- Desktop Contact -->
+     <div class="flex justify-between gap-[30px]"> 
+    <div class="hidden xl:flex items-center gap-[15px] ">
+     <div class="flex size-[44px] items-center justify-center rounded-full bg-[#F3F3F4]">
+  <img
+    src="/images/icons/phone.png"
+    alt=""
+   
+  />
+</div>
+      <a
+        href="tel:+35796775155"
+        class="font-semibold transition-colors duration-300 hover:text-primary text-[16px] leading-[16px]"
+      >
+        (+357) 967 75 155
+        <span class="mt-[8px] block text-sm leading-[14px] font-normal text-body">24/7 Support</span>
+      </a>
+    </div>
+
+      <span class="flex items-center gap-[10px] text-[18px] leading-[28px] text-[#1D2027]">
+        <img src="/images/icons/flag-en.png" alt="" />
+        EN
+      </span>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div
+    id="menu-overlay"
+    class="fixed inset-0 z-[60] invisible pointer-events-none opacity-0 bg-black/50 transition-all duration-300 lg:hidden"
+  ></div>
+
+  <!-- Mobile Sidebar -->
+  <aside
+    id="mobile-sidebar"
+    class="fixed left-0 top-0 z-[70] flex h-dvh w-[300px] max-w-[85vw] -translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out lg:hidden"
+    aria-hidden="true"
+  >
+    <!-- Sidebar Header -->
+    <div class="flex items-center justify-between border-b border-line px-5 py-5">
+      <a href="/">
+        <img src="/images/logo.png" alt="TPC Movers" class="h-12" />
+      </a>
+
+      <button
+        id="close-menu"
+        class="flex size-10 items-center justify-center rounded-md text-3xl text-heading transition-all duration-300 hover:bg-heading hover:text-white"
+        aria-label="Close navigation menu"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="flex-1 overflow-y-auto px-5 py-6 text-base text-body">
+      <!-- Mobile Services -->
+      <details class="group border-b border-line py-3" open={isServiceActive}>
+        <summary
+          class:list={[
+            "flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-3 font-semibold transition-all duration-300 hover:bg-heading hover:text-white",
+            isServiceActive && activeClass,
+          ]}
+        >
+          Services
+          <span class="transition-transform duration-300 group-open:rotate-180">
+            ▾
+          </span>
+        </summary>
+
+        <ul class="mt-3 space-y-1 pl-3">
+          {services.map((s) => {
+            const serviceActive = s.href.replace(/\/$/, "") === currentPath;
+
+            return (
+              <li>
+                <a
+                  href={s.href}
+                  aria-current={serviceActive ? "page" : undefined}
+                  class:list={[
+                    "block rounded-md px-3 py-2 transition-all duration-300 hover:bg-heading hover:text-white",
+                    serviceActive && activeClass,
+                  ]}
+                >
+                  {s.title}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+
+      <!-- Company Overview -->
+      <a
+        href="/company-overview"
+        aria-current={currentPath === "/company-overview" ? "page" : undefined}
+        class:list={[
+          "mt-2 block rounded-md px-3 py-3 font-semibold transition-all duration-300 hover:bg-heading hover:text-white",
+          currentPath === "/company-overview" && activeClass,
+        ]}
+      >
+        Company Overview
+      </a>
+
+      <!-- Contact -->
+      <a
+        href="/contact"
+        aria-current={currentPath === "/contact" ? "page" : undefined}
+        class:list={[
+          "mt-1 block rounded-md px-3 py-3 font-semibold transition-all duration-300 hover:bg-heading hover:text-white",
+          currentPath === "/contact" && activeClass,
+        ]}
+      >
+        Contact
+      </a>
+
+      <!-- Mobile Phone -->
+      <a
+        href="tel:+35796775155"
+        class="mt-6 flex items-center gap-3 rounded-md px-3 py-3 font-semibold text-heading transition-all duration-300 hover:bg-heading hover:text-white"
+      >
+        <img src="/images/icons/phone.svg" alt=""  />
+        <span>
+          (+357) 967 75 155
+          <span class="block text-sm font-normal">24/7 Support</span>
+        </span>
+      </a>
+
+      <!-- Language -->
+      <div class="mt-6 flex items-center gap-2 px-3">
+        <img src="/images/icons/flag-en.svg" alt="" />
+        EN
+      </div>
+    </nav>
+  </aside>
+</header>
+
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const closeBtn = document.getElementById("close-menu");
+  const sidebar = document.getElementById("mobile-sidebar");
+  const overlay = document.getElementById("menu-overlay");
+
+  function openMenu() {
+    sidebar?.classList.remove("-translate-x-full");
+
+    overlay?.classList.remove("invisible", "pointer-events-none", "opacity-0");
+
+    menuBtn?.setAttribute("aria-expanded", "true");
+    sidebar?.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMenu() {
+    sidebar?.classList.add("-translate-x-full");
+
+    overlay?.classList.add("invisible", "pointer-events-none", "opacity-0");
+
+    menuBtn?.setAttribute("aria-expanded", "false");
+    sidebar?.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+  }
+
+  menuBtn?.addEventListener("click", openMenu);
+  closeBtn?.addEventListener("click", closeMenu);
+  overlay?.addEventListener("click", closeMenu);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
+
+  // Close sidebar when navigating to another page
+  sidebar?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+</script>

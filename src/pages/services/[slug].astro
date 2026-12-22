@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import ImageText from '../../components/ImageText.astro';
+import FeatureCards from '../../components/FeatureCards.astro';
+import Process from '../../components/Process.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import { services } from '../../data/site';
+import { pages } from '../../data/pages';
+export const getStaticPaths = () => Object.keys(pages).map(slug => ({ params: { slug } }));
+const { slug } = Astro.params as { slug: string };
+const p = pages[slug];
+const cards = (a: string[], set: string) => a.map((s, i) => [`${slug}-${set}-${i + 1}`, ...s.split('|')]);
+const badges = ['Fully Insured|Your Belongings are Safe','Fully Insured|Reliable & Always Punctual','Careful Handling|We Treat Your Items Like Our Own','10+ Years|Experience You Can Trust'];
+---
+<Layout title={p.h}>
+  <Hero form title={p.h} text={p.intro} image={`/images/hero/${slug}.jpg`} />
+  {slug === 'home-moving' && <div class="container-x relative z-10 lg:-mt-8"><ul class="card grid gap-5 p-5 sm:grid-cols-2 lg:grid-cols-4">{badges.map((b, i) => <li class="flex gap-3"><img src={`/images/icons/badge-${i + 1}.svg`} alt="" class="size-6" /><p class="text-sm font-semibold">{b.split('|')[0]}<span class="block font-normal text-muted">{b.split('|')[1]}</span></p></li>)}</ul></div>}
+  <Testimonials />
+  <ImageText title={p.aboutTitle} image={`/images/${slug}/about.jpg`}>{p.about.map(t => <p>{t}</p>)}</ImageText>
+  <FeatureCards title={p.whyTitle} items={cards(p.why, 'why')} />
+  {slug === 'vehicle-transport' && p.extra && <FeatureCards cols={2} title={p.extra.title} items={cards(p.extra.items, 'extra')} />}
+  {p.steps && <Process title={p.procTitle} steps={p.steps.map(s => s.split('|'))} prefix={slug} />}
+  {slug !== 'vehicle-transport' && slug !== 'handyman' && p.extra && <FeatureCards cols={2} title={p.extra.title} items={cards(p.extra.items, 'extra')} />}
+  {p.list && <section class="section container-x grid items-center gap-10 lg:grid-cols-2">
+    <img src={`/images/${slug}/list.jpg`} alt={p.list.title} class="w-full bg-soft p-4" />
+    <div><h2 class="mb-3 text-xl font-bold">{p.list.title}</h2><p class="mb-3 text-lg text-muted">{p.list.intro}</p><ul class="space-y-2 text-muted">{p.list.items.map(t => <li>✔ {t}</li>)}</ul></div>
+  </section>}
+  {slug === 'handyman' && p.extra && <FeatureCards title={p.extra.title} items={cards(p.extra.items, 'extra')} />}
+  {p.faq && <section class="section container-x !max-w-2xl"><h2 class="title mb-6 text-center">Frequently Asked Question</h2>{p.faq.map((f, i) => <details name="faq" open={i === 0} class="card mb-3 p-4"><summary class="font-semibold">{f.split('|')[0]}</summary><p class="mt-3 text-muted">{f.split('|')[1]}</p></details>)}</section>}
+  <section class="section container-x"><h2 class="title mb-8 text-center">Additional Services to Enhance Your Move</h2><ServiceCards items={p.related.map(i => services[i])} /></section>
+</Layout>

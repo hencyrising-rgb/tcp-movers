@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "./Hero.astro";
+import QuoteForm from "./QuoteForm.astro";
+import Testimonials from "./Testimonials.astro";
+import ServiceCards from "./ServiceCards.astro";
+import { services } from "../data/services";
+const { slug, heading, text, aboutTitle, about, whyTitle, why, processTitle, steps, related } = Astro.props;
+---
+<Layout title={`${heading} | TPC Movers`}>
+  <Hero title={heading} text={text} image={`/images/${slug}-hero.png`}><QuoteForm /></Hero>
+  <Testimonials />
+  <section class="section"><div class="wrap grid items-center gap-10 lg:grid-cols-2">
+    <div><h2 class="mb-3 text-xl font-semibold">{aboutTitle}</h2>{about.map((p: string) => <p class="mb-3 text-muted">{p}</p>)}</div>
+    <img src={`/images/${slug}-about.png`} alt="" class="w-full" />
+  </div></section>
+  <section class="section"><div class="wrap">
+    <h2 class="title">{whyTitle}</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {why.map(([t, d]: string[], i: number) => (
+        <div class="card !p-6 text-center"><img src={`/icons/${slug}-why-${i + 1}.svg`} alt="" class="mx-auto mb-4 size-14" /><h3 class="mb-2 text-lg font-semibold">{t}</h3><p class="text-muted">{d}</p></div>
+      ))}
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <h2 class="title">{processTitle}</h2>
+    <ol class="grid gap-8 text-center lg:grid-cols-5 lg:gap-0">
+      {steps.map(([t, d]: string[], i: number) => (
+        <li class:list={["flex flex-col items-center gap-3 lg:border-t-4 lg:border-line lg:pt-5", i % 2 && "lg:mt-16"]}>
+          <img src={`/icons/${slug}-step-${i + 1}.svg`} alt="" class="size-16" /><h3 class="font-medium">Step {i + 1}: {t}</h3><p class="max-w-52 text-muted">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </div></section>
+  <slot />
+  <section class="section"><div class="wrap">
+    <h2 class="title">Additional Services to Enhance Your Move</h2>
+    <ServiceCards items={services.filter((s) => related.includes(s[1]))} />
+  </div></section>
+</Layout>

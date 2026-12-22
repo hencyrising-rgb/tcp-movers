@@ -1,0 +1,9 @@
+---
+const { title, items, cols = 3 } = Astro.props;
+---
+<section class="section container-x text-center">
+  <h2 class="title mb-8">{title}</h2>
+  <div class="grid gap-5 sm:grid-cols-2" class:list={cols === 3 && 'lg:grid-cols-3'}>
+    {items.map(([icon, name, text]: string[]) => <article class="card p-6"><img src={`/images/icons/${icon}.svg`} alt="" class="mx-auto mb-5 size-14" /><h3 class="mb-3 text-lg font-semibold">{name}</h3><p class="text-muted">{text}</p></article>)}
+  </div>
+</section>

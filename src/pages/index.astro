@@ -1,0 +1,137 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import ServiceCards from "../components/ServiceCards.astro";
+import ImageText from "../components/ImageText.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import { services } from "../data/site";
+const van = [
+  { label: 'Packing', pos: 'left-[1.9%] ' },
+  { label: 'Loading', pos: 'left-[15%] ' },
+  { label: 'Loading in Trolley', pos: 'left-[32.6%] ' },
+  { label: 'Transporting', pos: 'left-[55.5%]' },
+  { label: 'Truck Loading', pos: 'left-[77.2%]' },
+];
+---
+
+<Layout title="Home">
+  <Hero
+    title="Your Trusted Moving & Storage Partner in Cyprus!"
+    text="Expert Moving & Relocation Services for Homes & Businesses – Local, National & International. Safe. Reliable. Stress-Free."
+    image="/images/hero/home.jpg"
+    button="Get a Free Quote Today!"
+  />
+  <section class="section container-x">
+    <h2 class="title text-center">
+      Stress-Free Moving, Every Step of the Way.
+    </h2>
+    <p class="mt-[15px] mb-[35px] text-center text-[20px] md:leading-[30px] text-muted">
+      Local or Long-Distance—We Make Relocating Easy!
+    </p>
+    <ServiceCards items={services} />
+  </section>
+  <section class="bg-soft py-10 lg:py-[60px]">
+  <div class="container-x">
+    <div class="flex flex-wrap items-start justify-between gap-5">
+      <div>
+        <h2 class="title">Man &amp; Van for Short Notice Moves</h2>
+        <p class="mt-[15px] text-base lg:text-[20px] leading-[30px] text-muted">
+          Quick, Affordable, and Hassle-Free Moving for Homes &amp; Offices.
+        </p>
+      </div>
+      <a class="btn" href="/contact">Book Your Move Today!</a>
+    </div>
+
+    <!-- Mobile and tablet -->
+    <ul class="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:hidden">
+      {van.map((v, i) => (
+        <li class="flex flex-col items-center justify-end gap-3 text-center text-body">
+          <img src={`/images/van/step-${i + 1}.png`} alt="" class="max-h-[110px] max-w-full object-contain" />
+          {v.label}
+        </li>
+      ))}
+    </ul>
+
+    <!-- Desktop -->
+    <div class="hidden lg:block mt-8">
+      <div class="relative h-[131px]" aria-hidden="true">
+        {van.map((v, i) => (
+          <img src={`/images/van/step-${i + 1}.png`} alt="" class:list={['absolute bottom-0 h-auto', v.pos]} />
+        ))}
+      </div>
+
+      <ol class="mt-6 flex items-center pl-[10px] pr-[5.7%] text-[20px] leading-[30px] text-body">
+        {van.map((v, i) => (
+          <li class:list={['flex items-center', i > 0 && 'flex-auto']}>
+            {i > 0 && (
+              <span class="relative mx-4 h-[1.2px] flex-1" aria-hidden="true">
+                <span class="absolute inset-0 bg-[linear-gradient(90deg,rgba(87,90,98,0)_0%,#575A62_100%)] [mask-image:repeating-linear-gradient(90deg,#000_0_4px,transparent_4px_8px)]" />
+                <span class="absolute -right-[6px] top-1/2 -translate-y-1/2 border-y-4 border-l-[7px] border-y-transparent border-l-[#575A62]" />
+              </span>
+            )}
+            <span class="whitespace-nowrap">{v.label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+  <ImageText title="Why Choose TPC Movers?" image="/images/home/why-choose.jpg">
+  <p class="text-base lg:text-[20px] leading-[30px] text-muted">
+    Reliable, Professional, and Stress-Free Moving Services Tailored to Your Needs.
+  </p>
+  <h3 class="mt-[40px] mb-[20px] text-[22px] lg:text-[26px] leading-[36px] font-medium text-heading">
+    We move every customer with care.
+  </h3>
+
+  <details name="why" open class="border-b border-line pb-[30px]">
+    <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[18px] lg:text-[22px] leading-[32px] text-body group-open:text-heading [details[open]>&]:text-heading">
+      01. Saving you time and money
+    </summary>
+    <p class="mt-[15px] max-w-[470px] text-[18px] leading-[28px] text-muted">
+      Time and money are at a premium when completing a move, and we know how to save you both without compromise the quality.
+    </p>
+  </details>
+
+  <details name="why" class="border-b border-line py-[30px]">
+    <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[18px] lg:text-[22px] leading-[32px] text-body [details[open]>&]:text-heading">
+      02. Chill out
+    </summary>
+  </details>
+
+  <details name="why" class="border-b-[1.5px] border-line py-[30px]">
+    <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[18px] lg:text-[22px] leading-[32px] text-body [details[open]>&]:text-heading">
+      03. Forget about moving supplies
+    </summary>
+  </details>
+
+  <a class="btn mt-[40px]" href="/company-overview">
+    Read More <span class="ml-[12px]">→</span>
+  </a>
+</ImageText>
+  <section class="relative isolate mt-12 overflow-hidden lg:mt-[80px] lg:mb-[100px]">
+  <!-- Heading and form -->
+  <div class="container-x relative z-10 grid items-start gap-8 pb-8 lg:pointer-events-none lg:grid-cols-[1fr_593px] lg:pb-0">
+    <div class="lg:pointer-events-auto lg:pt-[20px]">
+      <h2 class="text-2xl font-semibold lg:text-[32px] lg:leading-[44px]">
+        Moving you toward your future
+      </h2>
+      <p class="mt-[15px] text-base text-muted lg:text-[20px]">
+        Endless Destinations and Projects
+      </p>
+    </div>
+
+    <div class="lg:pointer-events-auto">
+      <QuoteForm full />
+    </div>
+  </div>
+
+  <!-- Map background -->
+  <iframe
+    title="TPC Movers location map"
+    loading="lazy"
+    src="https://www.openstreetmap.org/export/embed.html?bbox=32.70%2C34.85%2C33.60%2C35.25&layer=mapnik"
+    class="absolute inset-0 z-0 h-full w-full border-0 grayscale"
+  ></iframe>
+</section>
+</Layout>

@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Noto Sans", sans-serif;
+  --color-heading: #0d1018;
+  --color-line: #e7e7e8;
+  --color-soft: #f3f3f4;
+  --color-muted: #6f7178;
+  --color-body: #575a62;
+}
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+
+  @media (min-width: 200px) {
+    max-width: 188px;
+  }
+
+  @media (min-width: 300px) {
+    max-width: 286px;
+  }
+
+  @media (min-width: 400px) {
+    max-width: 380px;
+    
+  }
+
+  @media (min-width: 640px) {
+    max-width: 620px;
+  }
+
+  @media (min-width: 768px) {
+    max-width: 768px;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 1024px;
+  }
+
+  @media (min-width: 1280px) {
+    max-width: 1170px;
+  }
+
+  @media (min-width: 1440px) {
+    max-width: 1170px;
+  }
+
+  @media (min-width: 1600px) {
+    max-width: 1170px;
+  }
+}
+@utility section {
+  padding-block: 80px;
+  @variant lg {
+    padding-block: 110px;
+  }
+}
+@utility title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  font-style: normal;
+  line-height: 42px;
+}
+@utility btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background: var(--color-heading);
+  color: #fff;
+  font-size: 20px;
+  line-height: 30px;
+  cursor: pointer;
+}
+@utility card {
+  border: 6px solid var(--color-line);
+  background: #fff;
+}
+body {
+  font-family: var(--font-sans);
+  color: var(--color-heading);
+}

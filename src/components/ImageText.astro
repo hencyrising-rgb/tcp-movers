@@ -1,0 +1,13 @@
+---
+const { title, image } = Astro.props;
+---
+<section class="section container-x grid items-center gap-5 lg:grid-cols-[520px_1fr] lg:gap-[30px]">
+  <div>
+    <h2 class="title mb-[15px]">{title}</h2>
+    <slot />
+  </div>
+
+  <div class="relative pt-[10px] pl-[10px] pr-[15px] pb-[15px]">
+    <img src={image} alt={title} class="relative block aspect-[595/635] w-full rounded-tl-[100px] rounded-br-[95px] object-cover" />
+  </div>
+</section>

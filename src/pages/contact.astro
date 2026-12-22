@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+---
+<Layout title="Contact">
+  <Hero title="Let’s Make Your Move Easy!" text="Have questions or need a moving quote? Our team is ready to help! Get in touch for a smooth, stress-free move." image="/images/hero/contact.jpg" button="Get a Free Quote" />
+  <section class="section container-x text-center">
+    <h2 class="title">Get in Touch with Us</h2>
+    <p class="my-4 text-lg text-muted">Fill out the form below, and our team will reach out shortly to assist with your moving needs.</p>
+    <img src="/images/contact/map.jpg" alt="Map of Cyprus" class="h-[590px] w-full object-cover" />
+    <form class="card relative mx-auto -mt-80 max-w-[600px] p-5 md:p-9 text-left">
+      {['Name','Email Address','Subject'].map(f => <label class="mb-5 block">{f}<input name={f} required type={f.startsWith('Email') ? 'email' : 'text'} placeholder={`Enter ${f}`} class="mt-2 w-full border-2 border-line p-3" /></label>)}
+      <label class="block">Message<textarea name="Message" rows="4" required placeholder="Enter Message" class="mt-2 w-full border-2 border-line p-3"></textarea></label>
+      <div class="mt-8 text-center"><button class="btn">Send</button></div>
+    </form>
+  </section>
+</Layout>

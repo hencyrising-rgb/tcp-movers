@@ -1,0 +1,33 @@
+---
+const reviews = [
+  ['David Miller','New York, USA','Professional movers handled everything carefully and made our move stress-free.'],
+  ['Sarah Johnson','Los Angeles, USA','Friendly staff packed everything carefully and delivered perfectly on scheduled time.'],
+  ['Michael Brown','Chicago, USA','Highly recommended movers with fair pricing, smooth communication, and helpful service.'],
+];
+const { title = 'What Our Customers Say', sub = 'Real reviews from customers who trusted us with their home move.', items = reviews } = Astro.props;
+const slides = [...items, ...items];
+---
+<section class="section container-x">
+  <h2 class="title text-center">{title}</h2>
+  <p class="mt-2 mb-6 text-center text-lg text-muted">{sub}</p>
+  <div class="swiper reviews">
+    <div class="swiper-wrapper">
+      {slides.map(([name, city, text], i) => <article class="swiper-slide card !h-auto p-5">
+        <div class="flex items-center gap-3"><img src={`/images/reviews/user-${(i % 3) + 1}.jpg`} alt={name} class="size-12 rounded-full object-cover" /><p class="text-sm font-semibold">{name}<span class="block font-normal text-body">{city}</span></p><img src="/images/icons/google.svg" alt="Google" class="ml-auto size-6" /></div>
+        <img src="/images/icons/stars.svg" alt="5 stars" class="my-3 h-4" /><p class="text-body">“{text}”</p>
+      </article>)}
+    </div>
+  </div>
+  <div class="mt-4 flex justify-center gap-3"><button class="prev border border-line px-4 py-2" aria-label="Previous">‹</button><button class="next border border-line px-4 py-2" aria-label="Next">›</button></div>
+</section>
+<script>
+  import Swiper from 'swiper';
+  import { Autoplay, Navigation } from 'swiper/modules';
+  import 'swiper/css';
+  new Swiper('.reviews', {
+    modules: [Autoplay, Navigation], loop: true, spaceBetween: 16,
+    autoplay: { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true },
+    navigation: { prevEl: '.prev', nextEl: '.next' },
+    breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+  });
+</script>

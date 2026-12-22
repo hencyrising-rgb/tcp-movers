@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Testimonials from '../components/Testimonials.astro';
+const blocks = [
+  ['Cyprus Best movers and storage company is Our Mission.', 'Since we started almost 10 years ago, we established a reputation offering expert and dependable local moving services in Cyprus. In 2015 TPC Movers became a well-known provider in Moving and Relocation Logistics.', 'With a team of highly motivated professionals, we aim to create the best service value in the moving and transport industry.'],
+  ['Professionals', 'Moving means more than just moving boxes and furniture. It involves detailed planning, careful packing, and total dedication to the safety of your home and possessions.', 'TPC Movers will always go that “extra mile” to ensure our client’s welfare and 110% satisfaction.'],
+  ['Affordable Rates', 'For sure we are not the cheapest movers in Cyprus, but we offer the absolute best combination of price, value and quality.', 'We also offer a free consultation to help you develop a moving strategy that best suits your situation.'],
+  ['Creative Solutions', 'Our office supervisors, team leaders and trained movers will find the best solutions for any special requests or unexpected difficulties.', 'With disassembly and re-assembly, packing, storage and 3rd party services, we provide a complete package.'],
+];
+const reviews = [
+  ['Eleanor Murray','08, Mar 2023','I used their man&van service to help me move some furniture. The team were polite, friendly and always willing to help.'],
+  ['Julia Kiparina','31, May 2023','The guys do a very good job, quickly and efficiently! I would recommend them.'],
+  ['Lucia Rice','08, Mar 2023','I used tpc movers to help me with my move to Cyprus. Recommended 10/10'],
+];
+---
+<Layout title="Company Overview">
+  <Hero title="Moving Made Simple, Reliable & Stress-Free!" text="Trusted for Over 10 Years – Expert Moving & Relocation Services in Cyprus & Beyond." image="/images/hero/company.jpg" button="Contact Us" />
+  {blocks.map(([title, a, b], i) => <section class="container-x grid items-center gap-8 pt-12 lg:grid-cols-2">
+    <div><h2 class="title mb-3">{title}</h2><p class="mb-3 text-lg text-muted">{a}</p><p class="text-lg text-muted">{b}</p></div>
+    <img src={`/images/company/${i + 1}.jpg`} alt={title} class:list={['w-full bg-soft p-5', i % 2 && 'lg:order-first']} />
+  </section>)}
+  <Testimonials title="We Love Our Clients And They Love Us" sub="" items={reviews} />
+</Layout>

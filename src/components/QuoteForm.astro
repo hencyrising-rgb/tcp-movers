@@ -1,0 +1,47 @@
+---
+const { full = false } = Astro.props;
+const fields = full
+  ? ["Name", "Phone Number", "Email Address", "Move From", "Move To"]
+  : ["Name", "Email Address", "Phone Number"];
+
+const label = full ? "mb-[20px] text-base leading-[26px]" : "mb-4 text-sm";
+const input = [
+  "w-full border-2 border-line placeholder:text-[#9a9ca3]",
+  full ? "mt-[10px] h-[48px] px-[13px] text-base" : "mt-2 p-3",
+];
+---
+
+<form class:list={["card text-heading", full ? "p-5 lg:py-[40px] lg:px-[35px]" : "p-5"]}>
+  <h2 class:list={["font-semibold", full ? "mb-[35px] text-2xl lg:text-[28px] lg:leading-[38px]" : "mb-4 text-xl"]}>
+    Make the right move! Get your free quote
+  </h2>
+
+  <div class:list={["grid grid-cols-2", full ? "gap-x-5" : "gap-x-3"]}>
+    {fields.map((f) => (
+      <label class:list={[label, !f.startsWith("Move") && "col-span-2"]}>
+        {f}
+        <input
+          name={f}
+          required
+          type={f.startsWith("Email") ? "email" : f.startsWith("Phone") ? "tel" : "text"}
+          placeholder={f === "Name" || f === "Phone Number" ? `Enter Your ${f}` : `Enter ${f}`}
+          class:list={input}
+        />
+      </label>
+    ))}
+    {full && (
+      <label class="col-span-2 mb-[35px] text-base">
+        Message
+        <textarea
+          name="Message"
+          placeholder="Enter Message"
+          class="mt-[10px] block h-[120px] w-full resize-none border-2 border-line px-[13px] pt-[46px] placeholder:text-[#9a9ca3]"
+        />
+      </label>
+    )}
+  </div>
+
+  <button class:list={["btn", full && "w-full sm:w-[220px] !h-[60px] !py-0 !text-[20px]"]}>
+    Contact Us
+  </button>
+</form>
