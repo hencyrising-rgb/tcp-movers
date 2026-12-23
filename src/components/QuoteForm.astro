@@ -4,44 +4,102 @@ const fields = full
   ? ["Name", "Phone Number", "Email Address", "Move From", "Move To"]
   : ["Name", "Email Address", "Phone Number"];
 
-const label = full ? "mb-[16px] md:mb-[20px] text-base leading-[26px]" : "mb-4 text-sm";
+const label = "block text-base leading-[26px]";
+const spacing = full ? "mb-[16px] md:mb-[20px]" : "mb-4";
 const input = [
-  "w-full border-2 border-line placeholder:text-[#9a9ca3]",
-  full ? "mt-[5px] md:mt-[10px] h-[48px] px-[13px] text-base" : "mt-2 p-3",
+  "block w-full border-2 border-line outline-none placeholder:text-[#9FA1A5] aria-[invalid=true]:border-red-600",
+  full ? "mt-[5px] md:mt-[10px] h-[48px] px-[13px] text-base" : "mt-2 p-3 text-sm",
 ];
+const errorClass = "mt-[5px] hidden text-sm leading-[20px] text-red-600";
+const errorId = (name: string) => `quote-${full ? "full" : "short"}-${name.replaceAll(" ", "-").toLowerCase()}-error`;
 ---
 
-<form class:list={["card text-heading", full ? "p-5 lg:py-[40px] lg:px-[35px] flex flex-col" : "p-5"]}>
+<form data-quote-form novalidate class:list={["card text-heading", full ? "p-5 lg:py-[40px] lg:px-[35px] flex flex-col" : "p-5"]}>
   <h2 class:list={["font-semibold", full ? "mb-[35px] text-2xl lg:text-[28px] lg:leading-[38px]" : "mb-4 text-xl"]}>
     Make the right move! Get your free quote
   </h2>
 
-  <div class:list={["grid grid-cols-2", full ? "gap-x-5" : "gap-x-3"]}>
+  <div class:list={["grid grid-cols-2 items-start", full ? "gap-x-5" : "gap-x-3"]}>
     {fields.map((f) => (
-      <label class:list={[label, !f.startsWith("Move") && "col-span-2"]}>
-        {f}
-        <input
-          name={f}
-          required
-          type={f.startsWith("Email") ? "email" : f.startsWith("Phone") ? "tel" : "text"}
-          placeholder={f === "Name" || f === "Phone Number" ? `Enter Your ${f}` : `Enter ${f}`}
-          class:list={input}
-        />
-      </label>
+      <div class:list={[spacing, !f.startsWith("Move") && "col-span-2"]}>
+        <label class={label}>
+          {f}
+          <input
+            name={f}
+            required
+            type={f.startsWith("Email") ? "email" : f.startsWith("Phone") ? "tel" : "text"}
+            placeholder={f === "Name" || f === "Phone Number" ? `Enter Your ${f}` : `Enter ${f}`}
+            aria-describedby={errorId(f)}
+            class:list={input}
+          />
+        </label>
+        <p id={errorId(f)} class={errorClass} aria-live="polite"></p>
+      </div>
     ))}
+
     {full && (
-      <label class="col-span-2 mb-[35px] text-base">
-        Message
-        <textarea
-          name="Message"
-          placeholder="Enter Message"
-          class="mt-[5px] md:mt-[10px] block h-[100px] md:h-[120px] w-full resize-none border-2 border-line px-[13px] pt-[46px] placeholder:text-[#9a9ca3]"
-        />
-      </label>
+      <div class="col-span-2 mb-[35px]">
+        <label class={label}>
+          Message
+          <textarea
+            name="Message"
+            required
+            placeholder="Enter Message"
+            aria-describedby={errorId("Message")}
+            class="mt-[5px] md:mt-[10px] block h-[100px] md:h-[120px] w-full resize-none overflow-y-auto border-2 border-line outline-none px-[13px] py-[11px] text-base leading-[24px] placeholder:text-[#9FA1A5] aria-[invalid=true]:border-red-600"
+          ></textarea>
+        </label>
+        <p id={errorId("Message")} class={errorClass} aria-live="polite"></p>
+      </div>
     )}
   </div>
 
-  <button class:list={["btn", full && "w-full sm:w-[220px]"]}>
+  <button type="submit" class:list={["btn", full && "w-full sm:w-[220px]"]}>
     Contact Us
   </button>
 </form>
+
+<script>
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  function validate(el: Field) {
+    const value = el.value.trim();
+    const digits = value.replace(/\D/g, "").length;
+    let message = "";
+
+    if (!value) {
+      message = `${el.name} is required.`;
+    } else if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      message = "Please enter a valid email address.";
+    } else if (el.type === "tel" && (!/^\+?[\d\s()-]+$/.test(value) || digits < 8 || digits > 15)) {
+      message = "Please enter a valid phone number.";
+    }
+
+    const error = document.getElementById(el.getAttribute("aria-describedby") ?? "");
+    if (error) {
+      error.textContent = message;
+      error.classList.toggle("hidden", !message);
+    }
+    el.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  }
+
+  document.querySelectorAll<HTMLFormElement>("[data-quote-form]").forEach((form) => {
+    const controls = Array.from(form.querySelectorAll<Field>("input, textarea"));
+
+    controls.forEach((el) => {
+      el.addEventListener("blur", () => validate(el));
+      el.addEventListener("input", () => {
+        if (el.getAttribute("aria-invalid") === "true") validate(el);
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      const invalid = controls.filter((el) => !validate(el));
+      if (invalid.length) {
+        event.preventDefault();
+        invalid[0].focus();
+      }
+    });
+  });
+</script>

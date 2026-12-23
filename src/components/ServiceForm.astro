@@ -23,7 +23,7 @@ const fields = [
             required
             data-label={f.label}
             aria-describedby={`service-${f.name}-error`}
-            class="mt-[10px] block h-[48px] w-full border-4 border-line px-[11px] text-base placeholder:text-body aria-[invalid=true]:border-red-600"
+            class="mt-[10px] block h-[48px] w-full border-4 border-line px-[11px] text-base outline-none placeholder:text-body aria-[invalid=true]:border-red-600"
           />
         </label>
         <p id={`service-${f.name}-error`} class="mt-[5px] hidden text-sm text-red-600" aria-live="polite"></p>
