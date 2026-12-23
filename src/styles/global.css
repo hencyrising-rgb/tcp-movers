@@ -23,6 +23,10 @@
     max-width: 380px;
     
   }
+  @media (min-width: 580px) {
+    max-width: 550px;
+    
+  }
 
   @media (min-width: 640px) {
     max-width: 620px;
@@ -49,7 +53,7 @@
   }
 }
 @utility section {
-  padding-top: 80px;
+  padding-top: 70px;
   @variant lg {
     padding-top: 110px;
   }

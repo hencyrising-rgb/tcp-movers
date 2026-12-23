@@ -26,10 +26,10 @@ const headingPos = [
             Step {i + 1}: {name}
           </h3>
 
-          <div class:list={[
-            "flex items-center gap-[10px] lg:absolute lg:inset-x-0",
-            down ? "flex-col-reverse lg:top-[calc(50%+45px)]" : "flex-col lg:bottom-[calc(50%+45px)]",
-          ]}>
+        <div class:list={[
+  "flex flex-col-reverse items-center gap-[10px] lg:absolute lg:inset-x-0",
+  down ? "lg:top-[calc(50%+45px)]" : "lg:flex-col lg:bottom-[calc(50%+45px)]",
+]}>
             <p class="text-base lg:text-lg leading-7 text-muted">{text}</p>
             <img src={`/images/icons/${prefix}-step-${i + 1}.svg`} alt="" />
           </div>

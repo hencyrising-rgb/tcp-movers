@@ -17,11 +17,12 @@ const van = [
 
 <Layout title="Home">
   <Hero
-    title="Your Trusted Moving & Storage Partner in Cyprus!"
-    text="Expert Moving & Relocation Services for Homes & Businesses – Local, National & International. Safe. Reliable. Stress-Free."
-    image="/images/hero/home.jpg"
-    button="Get a Free Quote Today!"
-  />
+  title="Your Trusted Moving & Storage Partner in Cyprus!"
+  text="Expert Moving & Relocation Services for Homes & Businesses – Local, National & International. Safe. Reliable. Stress-Free."
+  image="/images/hero/home.jpg"
+  button="Get a Free Quote Today!"
+  imageClass="lg:aspect-[1440/570] lg:object-cover"
+/>
   <section class="section container-x pb-[80px] md:pb-[110px]">
     <h2 class="title text-center">
       Stress-Free Moving, Every Step of the Way.
@@ -110,41 +111,36 @@ const van = [
     Read More <span class="ml-[12px]">→</span>
   </a>
 </ImageText>
-  <section class="relative isolate mt-[80px] md:mt-[110px] overflow-hidden min-h-[716px] flex items-start">
-  <!-- Heading and form -->
-  <div class="container-x relative z-10 grid items-start gap-8 py-10 lg:py-[60px] lg:pointer-events-none lg:grid-cols-[1fr_593px]">
-    <div class="lg:pointer-events-auto lg:pt-[20px]">
-      <h2 class="text-2xl font-semibold lg:text-[32px] lg:leading-[44px]">
-        Moving you toward your future
-      </h2>
-      <p class="mt-[15px] text-base text-muted lg:text-[20px]">
-        Endless Destinations and Projects
-      </p>
+  <section class="relative isolate mt-[80px] md:mt-[110px]">
+    <!-- Heading and form -->
+    <div class="container-x relative z-10 grid items-start gap-8 pb-8 lg:pointer-events-none lg:grid-cols-[1fr_593px] lg:pb-0">
+      <div class="lg:pointer-events-auto lg:pt-[20px]">
+        <h2 class="title">Moving you toward your future</h2>
+        <p class="mt-[15px] text-base leading-[30px] text-muted lg:text-[20px]">
+          Endless Destinations and Projects
+        </p>
+      </div>
+
+      <div class="lg:pointer-events-auto">
+        <QuoteForm full />
+      </div>
     </div>
 
-    <div class="lg:pointer-events-auto">
-      <QuoteForm full />
+    <!-- Map: below the form on mobile, behind it on desktop -->
+    <div class="relative z-0 h-[320px] md:h-[450px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-[142px] lg:h-auto">
+      <div id="home-map" class="h-full w-full" role="region" aria-label="Interactive map of Cyprus"></div>
     </div>
-  </div>
-
-  <!-- Map background -->
-  <div
-    id="home-map"
-    class="home-map absolute inset-0 z-0 w-full bg-soft"
-    role="region"
-    aria-label="Interactive map of Cyprus"
-  ></div>
-</section>
+  </section>
 </Layout>
 
 <style>
-  .home-map :global(.leaflet-tile-pane) {
-    filter: grayscale(1);
-    opacity: 0.6;
+  #home-map :global(.leaflet-tile-pane) {
+    filter: grayscale(1) brightness(1.05) contrast(0.95);
+    opacity: 0.7;
   }
 
-  .home-map :global(.leaflet-control-attribution) {
-    background: rgb(255 255 255 / 60%);
+  #home-map :global(.leaflet-control-attribution) {
+    background: rgb(255 255 255 / 70%);
     font-size: 9px;
   }
 </style>
@@ -153,26 +149,21 @@ const van = [
   import L from "leaflet";
 
   const mapElement = document.getElementById("home-map");
-  if (!mapElement) {
-    throw new Error("The homepage map container was not found.");
+
+  if (mapElement) {
+    const map = L.map(mapElement, {
+      center: [35.047, 33.238],
+      zoom: 11.7,
+      zoomSnap: 0.1,
+      zoomControl: false,
+      scrollWheelZoom: false,
+      dragging: !L.Browser.mobile,
+    });
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
   }
-
-  const map = L.map(mapElement, {
-    zoomControl: false,
-    scrollWheelZoom: false,
-  });
-
-  map.fitBounds(
-    [
-      [34.85, 32.7],
-      [35.25, 33.6],
-    ],
-    { animate: false },
-  );
-
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19,
-  }).addTo(map);
 </script>

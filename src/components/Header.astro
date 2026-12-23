@@ -1,43 +1,34 @@
+
 ---
 import { services } from "../data/site";
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
 const isServiceActive = services.some(
   (service) => service.href.replace(/\/$/, "") === currentPath,
 );
 
 const navClass =
-  "relative rounded-md py-[12px] transition-all duration-300 hover:text-heading after:absolute after:bottom-1 after:left-4 after:h-[1px] after:w-0 after:bg-heading after:transition-all after:duration-300 hover:after:w-[calc(100%-2rem)]";
+  "relative rounded-md py-3 transition-all duration-300 hover:text-heading after:absolute after:bottom-1 after:left-4 after:h-px after:w-0 after:bg-heading after:transition-all after:duration-300 hover:after:w-[calc(100%-2rem)]";
 
 const activeClass = " text-heading font-semibold";
 ---
 
 <header class="relative z-50 bg-white">
-  <div class="container-x flex max-h-[120px] items-center justify-between gap-4 py-[15px]">
+  <div class="container-x flex min-h-[76px] items-center justify-between gap-3 py-3 sm:min-h-[85px] sm:py-4 xl:min-h-[120px] xl:gap-4 xl:py-[15px]">
+
     <!-- Logo -->
-    <a href="/">
+    <a href="/" class="shrink-0">
       <img
         src="/images/logo.png"
         alt="TPC Movers"
-        class="h-[90px] max-lg:h-14"
+        class="h-12 sm:h-14 lg:h-16 xl:h-[90px]"
       />
     </a>
 
-    <!-- Mobile Menu Button -->
-    <button
-      id="menu-btn"
-      class="lg:hidden flex flex-col justify-center gap-1.5 rounded-md p-3 transition-colors hover:bg-heading hover:[&>span]:bg-white"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="mobile-sidebar"
-    >
-      <span class="block h-0.5 w-7 bg-heading transition-colors"></span>
-      <span class="block h-0.5 w-7 bg-heading transition-colors"></span>
-      <span class="block h-0.5 w-7 bg-heading transition-colors"></span>
-    </button>
-
     <!-- Desktop Navigation -->
-    <nav class="hidden lg:flex items-center gap-[30px] text-[14px] md:text-[18px] md:leading-[18px] text-body">
+    <nav class="hidden xl:flex items-center gap-5 xl:gap-[30px] text-sm xl:text-[18px] text-body">
+
       <!-- Services -->
       <details id="desktop-services-menu" class="relative group">
         <summary
@@ -48,55 +39,30 @@ const activeClass = " text-heading font-semibold";
           ]}
         >
           Services
-          <span class="ml-1 inline-block transition-transform duration-300 group-open:rotate-180">
+
+          <span class="ml-[5px] inline-block transition-transform duration-300 group-open:rotate-180">
             <svg
               width="12"
               height="7"
               viewBox="0 0 12 7"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink"
             >
-              <use xlink:href="#stroke0_533_241" fill="#0D1018" />
-              <mask
-                id="stroke1_533_241"
-                maskUnits="userSpaceOnUse"
-                x="-0.699219"
-                y="-0.699951"
-                width="13"
-                height="8"
-                fill="black"
-              >
-                <rect
-                  fill="white"
-                  x="-0.699219"
-                  y="-0.699951"
-                  width="13"
-                  height="8"
-                />
-                <use xlink:href="#stroke0_533_241" />
-              </mask>
               <path
-                d="M6.14164 6.16585C6.04789 6.25949 5.92081 6.31208 5.78831 6.31208C5.65581 6.31208 5.52873 6.25949 5.43498 6.16585L0.434976 1.16585C0.346656 1.07107 0.298574 0.945707 0.300859 0.816173C0.303145 0.686639 0.355619 0.563048 0.447228 0.47144C0.538837 0.379831 0.662427 0.327356 0.791961 0.325071C0.921495 0.322785 1.04686 0.370867 1.14164 0.459187L5.78831 5.10585L10.435 0.459187C10.4808 0.410063 10.536 0.370661 10.5973 0.343333C10.6586 0.316006 10.7248 0.301311 10.792 0.300127C10.8591 0.298942 10.9258 0.311292 10.988 0.336439C11.0503 0.361586 11.1069 0.399016 11.1543 0.446495C11.2018 0.493974 11.2392 0.55053 11.2644 0.612789C11.2895 0.675048 11.3019 0.741734 11.3007 0.808869C11.2995 0.876004 11.2848 0.942213 11.2575 1.00355C11.2302 1.06488 11.1908 1.12008 11.1416 1.16585L6.14164 6.16585Z"
-                stroke-width="0.6"
-                stroke="#0D1018"
-                mask="url(#stroke1_533_241)"
+                d="M1 1L6 6L11 1"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
               />
-              <defs>
-                <path
-                  id="stroke0_533_241"
-                  d="M6.14164 6.16585C6.04789 6.25949 5.92081 6.31208 5.78831 6.31208C5.65581 6.31208 5.52873 6.25949 5.43498 6.16585L0.434976 1.16585C0.346656 1.07107 0.298574 0.945707 0.300859 0.816173C0.303145 0.686639 0.355619 0.563048 0.447228 0.47144C0.538837 0.379831 0.662427 0.327356 0.791961 0.325071C0.921495 0.322785 1.04686 0.370867 1.14164 0.459187L5.78831 5.10585L10.435 0.459187C10.4808 0.410063 10.536 0.370661 10.5973 0.343333C10.6586 0.316006 10.7248 0.301311 10.792 0.300127C10.8591 0.298942 10.9258 0.311292 10.988 0.336439C11.0503 0.361586 11.1069 0.399016 11.1543 0.446495C11.2018 0.493974 11.2392 0.55053 11.2644 0.612789C11.2895 0.675048 11.3019 0.741734 11.3007 0.808869C11.2995 0.876004 11.2848 0.942213 11.2575 1.00355C11.2302 1.06488 11.1908 1.12008 11.1416 1.16585L6.14164 6.16585Z"
-                  fill-rule="evenodd"
-                  clip-rule="evenodd"
-                />
-              </defs>
             </svg>
           </span>
         </summary>
 
         <ul class="absolute top-full left-0 z-50 mt-2 w-72 rounded-md border border-line bg-white p-3 text-base shadow-lg">
           {services.map((s) => {
-            const serviceActive = s.href.replace(/\/$/, "") === currentPath;
+            const serviceActive =
+              s.href.replace(/\/$/, "") === currentPath;
 
             return (
               <li>
@@ -132,68 +98,149 @@ const activeClass = " text-heading font-semibold";
       <a
         href="/contact"
         aria-current={currentPath === "/contact" ? "page" : undefined}
-        class:list={[navClass, currentPath === "/contact" && activeClass]}
+        class:list={[
+          navClass,
+          currentPath === "/contact" && activeClass,
+        ]}
       >
         Contact
       </a>
     </nav>
 
-    <!-- Desktop Contact -->
-     <div class="flex justify-between gap-[30px]"> 
-    <div class="hidden xl:flex items-center gap-[15px] ">
-     <div class="flex size-[44px] items-center justify-center rounded-full bg-[#F3F3F4]">
-  <img
-    src="/images/icons/phone.png"
-    alt=""
-   
-  />
-</div>
-      <a
-        href="tel:+35796775155"
-        class="font-semibold transition-colors duration-300 hover:text-primary text-[16px] leading-[16px]"
-      >
-        (+357) 967 75 155
-        <span class="mt-[8px] block text-sm leading-[14px] font-normal text-body">24/7 Support</span>
-      </a>
-    </div>
+    <!-- Right Side -->
+    <div class="flex shrink-0 items-center gap-3 sm:gap-5 xl:gap-[30px]">
 
-      <span class="flex items-center gap-[10px] text-[18px] leading-[28px] text-[#1D2027]">
-        <img src="/images/icons/flag-en.png" alt="" />
-        EN
-      </span>
+      <!-- Desktop Phone -->
+      <div class="hidden xl:flex items-center gap-[15px]">
+        <div class="flex size-[44px] items-center justify-center rounded-full bg-[#F3F3F4]">
+          <img
+            src="/images/icons/phone.png"
+            alt=""
+          />
+        </div>
+
+        <a
+          href="tel:+35796775155"
+          class="text-[16px] leading-[16px] font-semibold transition-colors duration-300 hover:text-primary"
+        >
+          (+357) 967 75 155
+
+          <span class="mt-[8px] block text-sm leading-[14px] font-normal text-body">
+            24/7 Support
+          </span>
+        </a>
+      </div>
+
+      <!-- Language Dropdown -->
+      <details class="language-dropdown relative group">
+
+        <summary class="flex cursor-pointer list-none items-center gap-2 text-sm xl:text-base text-[#1D2027]">
+
+          <img
+            data-language-flag
+            src="/images/icons/flag-en.png"
+            alt="English"
+          />
+
+          <span data-language-label>EN</span>
+
+          <svg
+            class="size-3 transition-transform duration-300 group-open:rotate-180"
+            viewBox="0 0 12 7"
+            fill="none"
+          >
+            <path
+              d="M1 1L6 6L11 1"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+        </summary>
+
+        <!-- Dropdown Options -->
+        <div class="absolute right-0 top-full z-50 mt-3 w-36 overflow-hidden rounded-md border border-line bg-white p-1 shadow-lg">
+
+          <button
+            type="button"
+            data-language="en"
+            class="flex w-full items-center gap-3 rounded px-3 py-2 text-sm transition-colors hover:bg-gray-100"
+          >
+          
+            English
+          </button>
+
+          <button
+            type="button"
+            data-language="es"
+            class="flex w-full items-center gap-3 rounded px-3 py-2 text-sm transition-colors hover:bg-gray-100"
+          >
+  
+            Spanish
+          </button>
+
+        </div>
+      </details>
+
+      <!-- Mobile / Tablet Hamburger -->
+      <button
+        id="menu-btn"
+        class="flex size-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-md transition-colors hover:bg-heading hover:[&>span]:bg-white xl:hidden"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-sidebar"
+        type="button"
+      >
+        <span class="block h-0.5 w-6 bg-heading transition-colors"></span>
+        <span class="block h-0.5 w-6 bg-heading transition-colors"></span>
+        <span class="block h-0.5 w-6 bg-heading transition-colors"></span>
+      </button>
+
     </div>
   </div>
 
   <!-- Overlay -->
   <div
     id="menu-overlay"
-    class="fixed inset-0 z-[60] invisible pointer-events-none opacity-0 bg-black/50 transition-all duration-300 lg:hidden"
+    class="pointer-events-none invisible fixed inset-0 z-[60] bg-black/50 opacity-0 transition-all duration-300 xl:hidden"
   ></div>
 
-  <!-- Mobile Sidebar -->
+  <!-- Mobile / Tablet Sidebar -->
   <aside
     id="mobile-sidebar"
-    class="fixed left-0 top-0 z-[70] flex h-dvh w-[300px] max-w-[85vw] -translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out lg:hidden"
+    class="fixed left-0 top-0 z-[70] flex h-dvh w-[300px] max-w-[85vw] -translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out xl:hidden"
     aria-hidden="true"
+    inert
   >
+
     <!-- Sidebar Header -->
     <div class="flex items-center justify-between border-b border-line px-5 py-5">
+
       <a href="/">
-        <img src="/images/logo.png" alt="TPC Movers" class="h-12" />
+        <img
+          src="/images/logo.png"
+          alt="TPC Movers"
+          class="h-12"
+        />
       </a>
 
       <button
         id="close-menu"
         class="flex size-10 items-center justify-center rounded-md text-3xl text-heading transition-all duration-300 hover:bg-heading hover:text-white"
         aria-label="Close navigation menu"
+        type="button"
       >
         &times;
       </button>
+
     </div>
 
     <!-- Sidebar Navigation -->
     <nav class="flex-1 overflow-y-auto px-5 py-6 text-base text-body">
-      <!-- Mobile Services -->
+
+      <!-- Services -->
       <details class="group border-b border-line py-3" open={isServiceActive}>
         <summary
           class:list={[
@@ -202,6 +249,7 @@ const activeClass = " text-heading font-semibold";
           ]}
         >
           Services
+
           <span class="transition-transform duration-300 group-open:rotate-180">
             ▾
           </span>
@@ -209,7 +257,8 @@ const activeClass = " text-heading font-semibold";
 
         <ul class="mt-3 space-y-1 pl-3">
           {services.map((s) => {
-            const serviceActive = s.href.replace(/\/$/, "") === currentPath;
+            const serviceActive =
+              s.href.replace(/\/$/, "") === currentPath;
 
             return (
               <li>
@@ -258,46 +307,125 @@ const activeClass = " text-heading font-semibold";
         href="tel:+35796775155"
         class="mt-6 flex items-center gap-3 rounded-md px-3 py-3 font-semibold text-heading transition-all duration-300 hover:bg-heading hover:text-white"
       >
-        <img src="/images/icons/phone.svg" alt=""  />
+        <img
+          src="/images/icons/phone.png"
+          alt=""
+          class="size-5"
+        />
+
         <span>
           (+357) 967 75 155
-          <span class="block text-sm font-normal">24/7 Support</span>
+
+          <span class="block text-sm font-normal">
+            24/7 Support
+          </span>
         </span>
       </a>
 
-      <!-- Language -->
-      <div class="mt-6 flex items-center gap-2 px-3">
-        <img src="/images/icons/flag-en.svg" alt="" />
-        EN
-      </div>
+      <!-- Mobile Language Dropdown -->
+      <details class="language-dropdown relative mt-6 border-t border-line pt-5">
+
+        <summary class="flex cursor-pointer list-none items-center gap-2 px-3 text-sm text-[#1D2027]">
+
+          <img
+            data-language-flag
+            src="/images/icons/flag-en.png"
+            alt="English"
+            class="size-5 rounded-full object-cover"
+          />
+
+          <span data-language-label>EN</span>
+
+          <svg
+            class="size-3 transition-transform duration-300 group-open:rotate-180"
+            viewBox="0 0 12 7"
+            fill="none"
+          >
+            <path
+              d="M1 1L6 6L11 1"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+        </summary>
+
+        <div class="mt-2 space-y-1 px-3">
+
+          <button
+            type="button"
+            data-language="en"
+            class="flex w-full items-center gap-3 rounded px-3 py-2 text-sm transition-colors hover:bg-gray-100"
+          >
+            <img
+              src="/images/icons/flag-en.png"
+              alt=""
+              class="size-5 rounded-full object-cover"
+            />
+            English
+          </button>
+
+          <button
+            type="button"
+            data-language="es"
+            class="flex w-full items-center gap-3 rounded px-3 py-2 text-sm transition-colors hover:bg-gray-100"
+          >
+            <img
+              src="/images/icons/flag-es.png"
+              alt=""
+              class="size-5 rounded-full object-cover"
+            />
+            Spanish
+          </button>
+
+        </div>
+      </details>
+
     </nav>
   </aside>
 </header>
 
 <script>
+  // Mobile sidebar elements
   const menuBtn = document.getElementById("menu-btn");
   const closeBtn = document.getElementById("close-menu");
   const sidebar = document.getElementById("mobile-sidebar");
   const overlay = document.getElementById("menu-overlay");
 
+  // Open sidebar
   function openMenu() {
     sidebar?.classList.remove("-translate-x-full");
 
-    overlay?.classList.remove("invisible", "pointer-events-none", "opacity-0");
+    overlay?.classList.remove(
+      "invisible",
+      "pointer-events-none",
+      "opacity-0"
+    );
 
     menuBtn?.setAttribute("aria-expanded", "true");
     sidebar?.setAttribute("aria-hidden", "false");
+    sidebar?.removeAttribute("inert");
 
     document.body.style.overflow = "hidden";
+
+    closeBtn?.focus();
   }
 
+  // Close sidebar
   function closeMenu() {
     sidebar?.classList.add("-translate-x-full");
 
-    overlay?.classList.add("invisible", "pointer-events-none", "opacity-0");
+    overlay?.classList.add(
+      "invisible",
+      "pointer-events-none",
+      "opacity-0"
+    );
 
     menuBtn?.setAttribute("aria-expanded", "false");
     sidebar?.setAttribute("aria-hidden", "true");
+    sidebar?.setAttribute("inert", "");
 
     document.body.style.overflow = "";
   }
@@ -306,7 +434,11 @@ const activeClass = " text-heading font-semibold";
   closeBtn?.addEventListener("click", closeMenu);
   overlay?.addEventListener("click", closeMenu);
 
-  const desktopServicesMenu = document.getElementById("desktop-services-menu");
+  // Close desktop services dropdown on outside click
+  const desktopServicesMenu = document.getElementById(
+    "desktop-services-menu"
+  );
+
   document.addEventListener("pointerdown", (event) => {
     if (
       desktopServicesMenu instanceof HTMLDetailsElement &&
@@ -317,14 +449,100 @@ const activeClass = " text-heading font-semibold";
     }
   }, true);
 
+  // Close sidebar with Escape
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeMenu();
     }
   });
 
-  // Close sidebar when navigating to another page
+  // Close sidebar after navigation
   sidebar?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
+
+  // Close sidebar when switching to desktop
+  const desktopMedia = window.matchMedia("(min-width: 1280px)");
+
+  desktopMedia.addEventListener("change", (event) => {
+    if (event.matches) {
+      closeMenu();
+    }
+  });
+
+  // Language selection
+  const languageButtons = document.querySelectorAll("[data-language]");
+
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const language = button.getAttribute("data-language");
+
+      if (language !== "en" && language !== "es") return;
+
+      const languageData = {
+        en: {
+          label: "EN",
+          flag: "/images/icons/flag-en.png",
+        },
+        es: {
+          label: "ES",
+          flag: "/images/icons/flag-es.png",
+        },
+      };
+
+      const selectedLanguage = languageData[language];
+
+      // Update all language dropdowns
+      document.querySelectorAll(".language-dropdown").forEach((dropdown) => {
+        const label = dropdown.querySelector("[data-language-label]");
+       const flag = dropdown.querySelector<HTMLImageElement>(
+  "[data-language-flag]"
+);
+
+        if (label) {
+          label.textContent = selectedLanguage.label;
+        }
+
+        if (flag) {
+          flag.src = selectedLanguage.flag;
+          flag.alt = language === "en" ? "English" : "Spanish";
+        }
+
+        dropdown.removeAttribute("open");
+      });
+
+      // Save selected language for this browser session
+      sessionStorage.setItem("selected-language", language);
+    });
+  });
+
+  // Restore selected language
+  const savedLanguage = sessionStorage.getItem("selected-language");
+
+  if (savedLanguage === "en" || savedLanguage === "es") {
+    const selectedLanguage = {
+      en: {
+        label: "EN",
+        flag: "/images/icons/flag-en.png",
+      },
+      es: {
+        label: "ES",
+        flag: "/images/icons/flag-es.png",
+      },
+    }[savedLanguage];
+
+    document.querySelectorAll(".language-dropdown").forEach((dropdown) => {
+      const label = dropdown.querySelector("[data-language-label]");
+     const flag = dropdown.querySelector<HTMLImageElement>(
+  "[data-language-flag]"
+);
+
+      if (label) label.textContent = selectedLanguage.label;
+
+      if (flag) {
+        flag.src = selectedLanguage.flag;
+        flag.alt = savedLanguage === "en" ? "English" : "Spanish";
+      }
+    });
+  }
 </script>

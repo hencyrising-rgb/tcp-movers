@@ -19,19 +19,19 @@ const items = [
   <img src="/images/office-relocation/list.jpg" alt="TPC Movers team packing office boxes" class="mx-auto" />
 
   <div>
-    <h2 class="mb-[35px] text-[24px] leading-[24px] font-semibold">
+    <h2 class="mb-[35px] text-[24px] md:leading-[24px] font-semibold">
       A Trusted Office Relocation Service
     </h2>
 
     <ul class="space-y-[40px]">
       {items.map((item, i) => (
         <li class="flex items-start gap-[15px]">
-          <div class="flex size-[56px] shrink-0 items-center justify-center rounded-full bg-line sm:size-[70px]">
+          <div class="flex size-[56px] shrink-0 items-center justify-center rounded-[800px] bg-line sm:size-[70px]">
             <img src={`/images/icons/trusted-${i + 1}.svg`} alt="" />
           </div>
           <div>
             <h3 class="text-lg font-semibold leading-[22px] sm:text-[22px]">{item.title}</h3>
-            <p class="mt-[12px] text-lg leading-[28px] text-muted">{item.text}</p>
+            <p class="mt-[12px] text-[14px] md:text-lg md:leading-[28px] text-muted">{item.text}</p>
           </div>
         </li>
       ))}

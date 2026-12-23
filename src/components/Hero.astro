@@ -1,6 +1,6 @@
 ---
 import ServiceForm from "./ServiceForm.astro";
-const { title, text, image, button = 'Let’s Talk!', form = false, rating = true } = Astro.props;
+const { title, text, image, button = 'Let’s Talk!', form = false, rating = true, imageClass = "" } = Astro.props;
 ---
 <section class="relative overflow-hidden bg-heading text-white">
   <div
@@ -8,7 +8,7 @@ const { title, text, image, button = 'Let’s Talk!', form = false, rating = tru
     style={`background-image: url("${image}")`}
     aria-hidden="true"
   ></div>
-  <img src={image} alt="" class="hidden w-full h-auto lg:block" />
+ <img src={image} alt="" class:list={["hidden w-full h-auto lg:block", imageClass]} />
 
   <div class="xl:absolute xl:inset-0 xl:flex xl:items-center">
     <div class:list={['container-x relative grid items-center gap-8 pt-[190px] pb-6 sm:pt-[240px] sm:pb-8 lg:py-10 xl:py-2', form && 'lg:grid-cols-[1fr_400px]']}>
