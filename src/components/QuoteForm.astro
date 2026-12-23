@@ -19,9 +19,9 @@ const errorId = (name: string) => `quote-${full ? "full" : "short"}-${name.repla
     Make the right move! Get your free quote
   </h2>
 
-  <div class:list={["grid grid-cols-2 items-start", full ? "gap-x-5" : "gap-x-3"]}>
+  <div class:list={["grid grid-cols-1 lg:grid-cols-2 items-start", full ? "gap-x-5" : "gap-x-3"]}>
     {fields.map((f) => (
-      <div class:list={[spacing, !f.startsWith("Move") && "col-span-2"]}>
+      <div class:list={[spacing, !f.startsWith("Move") && "lg:col-span-2"]}>
         <label class={label}>
           {f}
           <input
@@ -38,7 +38,7 @@ const errorId = (name: string) => `quote-${full ? "full" : "short"}-${name.repla
     ))}
 
     {full && (
-      <div class="col-span-2 mb-[35px]">
+      <div class="lg:col-span-2 mb-[35px]">
         <label class={label}>
           Message
           <textarea
