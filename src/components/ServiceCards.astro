@@ -4,26 +4,37 @@ const { items } = Astro.props;
 
 <div class="grid gap-[18px] md:gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
   {items.map((s: any) => (
-    <a href={s.href} class="card p-[20px]">
-      <img src={s.image} alt={s.title} />
+    <a
+      href={s.href}
+      class="card group block p-[20px] transition-[translate,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_12px_30px_#0D10181A]"
+    >
+      <div class="overflow-hidden">
+        <img
+          src={s.image}
+          alt={s.title}
+          class="w-full transition-[scale] duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
       <h3 class="mt-5 font-medium text-base md:text-[18px] md:leading-[28px]">
         {s.title}
       </h3>
-      <span class="flex items-center font-medium gap-[5px] mt-[5px] text-xs uppercase text-body leading-[22px]">
+      <span class="flex items-center font-medium gap-[5px] mt-[5px] text-xs uppercase text-body leading-[22px] transition-colors duration-500 group-hover:text-heading">
         Read more
         <svg
+          class="transition-[translate] duration-500 ease-out group-hover:translate-x-1.5"
           width="14"
           height="7"
           viewBox="0 0 14 7"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
         >
           <path
             d="M10.0996 5.59998L12.5996 3.09998L10.0996 0.599976M12.5996 3.09998H0.599609"
+            stroke="currentColor"
             stroke-width="1.2"
             stroke-linecap="round"
             stroke-linejoin="round"
-            stroke="#575A62"
           />
         </svg>
       </span>

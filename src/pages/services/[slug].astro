@@ -26,7 +26,13 @@ const badges = [
 ---
 
 <Layout title={p.h}>
-  <Hero form title={p.h} text={p.intro} image={`/images/hero/${slug}.jpg`} />
+  <Hero
+    form
+    title={p.h}
+    text={p.intro}
+    image={`/images/hero/${slug}.jpg`}
+    mobileImage={`/images/hero/mobile/${slug}.jpg`}
+  />
   {slug === "home-moving" && (
     <div class="container-x relative z-10 mt-6 xl:-mt-[62px]">
       <ul class="grid border-[5px] border-line bg-white sm:grid-cols-2 lg:min-h-[124px] lg:grid-cols-[276fr_305fr_305fr_274fr] lg:py-[30px]">

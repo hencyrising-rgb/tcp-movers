@@ -6,27 +6,78 @@ const fields = [
 ] as const;
 ---
 
-<form class="w-full max-w-[400px] border-[5px] border-[#A0A1A5] bg-white p-[25px] text-left text-heading">
+<form data-service-form novalidate class="w-full max-w-[400px] border-[5px] border-[#A0A1A5] bg-white p-[25px] text-left text-heading">
   <h2 class="mb-[20px] text-[22px] leading-[32px] font-semibold sm:text-2xl sm:leading-[34px]">
     Make the right move! Get your free quote
   </h2>
 
   <div class="space-y-[15px]">
     {fields.map((f) => (
-      <label class="block text-base leading-[26px]">
-        {f.label}
-        <input
-          name={f.name}
-          type={f.type}
-          placeholder={f.placeholder}
-          required
-          class="mt-[10px] block h-[48px] w-full border-4 border-line px-[11px] text-base placeholder:text-body"
-        />
-      </label>
+      <div>
+        <label class="block text-base leading-[26px]">
+          {f.label}
+          <input
+            name={f.name}
+            type={f.type}
+            placeholder={f.placeholder}
+            required
+            data-label={f.label}
+            aria-describedby={`service-${f.name}-error`}
+            class="mt-[10px] block h-[48px] w-full border-4 border-line px-[11px] text-base placeholder:text-body aria-[invalid=true]:border-red-600"
+          />
+        </label>
+        <p id={`service-${f.name}-error`} class="mt-[5px] hidden text-sm text-red-600" aria-live="polite"></p>
+      </div>
     ))}
   </div>
 
-  <button type="submit" class="mt-[25px] h-[50px] w-[152px] cursor-pointer bg-[#1D2027] text-[20px] text-white">
+  <button
+    type="submit"
+    class="mt-[25px] h-[50px] w-[152px] cursor-pointer bg-[#1D2027] text-[20px] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2b303d] hover:shadow-[0_8px_20px_#0D101833] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-heading active:translate-y-0"
+  >
     Contact Us
   </button>
 </form>
+
+<script>
+  function validate(input: HTMLInputElement) {
+    const value = input.value.trim();
+    const digits = value.replace(/\D/g, "").length;
+    let message = "";
+
+    if (!value) {
+      message = `${input.dataset.label} is required.`;
+    } else if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      message = "Please enter a valid email address.";
+    } else if (input.type === "tel" && (!/^\+?[\d\s()-]+$/.test(value) || digits < 8 || digits > 15)) {
+      message = "Please enter a valid phone number.";
+    }
+
+    const error = document.getElementById(input.getAttribute("aria-describedby") ?? "");
+    if (error) {
+      error.textContent = message;
+      error.classList.toggle("hidden", !message);
+    }
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  }
+
+  document.querySelectorAll<HTMLFormElement>("[data-service-form]").forEach((form) => {
+    const inputs = Array.from(form.querySelectorAll("input"));
+
+    inputs.forEach((input) => {
+      input.addEventListener("blur", () => validate(input));
+      input.addEventListener("input", () => {
+        if (input.getAttribute("aria-invalid") === "true") validate(input);
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      const invalid = inputs.filter((input) => !validate(input));
+      if (invalid.length) {
+        event.preventDefault();
+        invalid[0].focus();
+      }
+    });
+  });
+</script>

@@ -1,29 +1,36 @@
 ---
 import ServiceForm from "./ServiceForm.astro";
-const { title, text, image, button = 'Let’s Talk!', form = false, rating = true, imageClass = "" } = Astro.props;
+const { title, text, image, mobileImage, button = 'Let’s Talk!', form = false, rating = true, heightClass } = Astro.props;
 ---
-<section class="relative overflow-hidden bg-heading text-white">
-  <div
-    class="absolute inset-x-0 top-0 h-[170px] bg-cover bg-center bg-no-repeat sm:h-[220px] lg:hidden"
-    style={`background-image: url("${image}")`}
-    aria-hidden="true"
-  ></div>
- <img src={image} alt="" class:list={["hidden w-full h-auto lg:block", imageClass]} />
+<section class:list={["relative isolate flex min-h-[460px] items-center overflow-hidden bg-heading text-white sm:min-h-[520px]", heightClass ?? (form ? "lg:min-h-[46vw]" : "lg:min-h-[36vw]")]}>
+  <picture class="absolute inset-0 -z-20 block">
+    <source media="(min-width: 1024px)" srcset={image} />
+    <img
+      src={mobileImage ?? image}
+      alt=""
+      class="size-full object-cover opacity-30 lg:object-[25%_center] lg:opacity-100"
+    />
+  </picture>
 
-  <div class="xl:absolute xl:inset-0 xl:flex xl:items-center">
-    <div class:list={['container-x relative grid items-center gap-8 pt-[190px] pb-6 sm:pt-[240px] sm:pb-8 lg:py-10 xl:py-2', form && 'lg:grid-cols-[1fr_400px]']}>
-      <div class="max-w-[460px]">
-        <h1 class="text-[26px] leading-[31px] font-bold sm:text-3xl sm:leading-tight lg:text-[42px] lg:leading-[60px]">{title}</h1>
-        <p class="my-5 leading-7 lg:my-[25px] text-[#E7E7E8] max-w-[382px]">{text}</p>
-        {button && <a href="/contact" class="btn !bg-white !text-heading">{button}</a>}
-        {rating && (
-          <>
-            <p class="mt-6 text-[16px] leading-[16px] lg:mt-[40px]"><img src="/images/icons/stars.svg" alt="5 stars" class="inline mr-[10px]" />4.9/5 (1,200+ Review)</p>
-            <p class="mt-[15px] text-[16px] leading-[16px]"><img src="/images/icons/google.svg" alt="Google" class="inline mr-[10px]" />Rated by over happy customers</p>
-          </>
-        )}
-      </div>
-      {form && <ServiceForm />}
+  <!-- Keeps text readable on smaller laptops -->
+  <div class="absolute inset-y-0 left-0 -z-10 hidden w-3/5 bg-gradient-to-r from-heading via-heading/70 to-transparent lg:block xl:hidden" aria-hidden="true"></div>
+
+  <div class:list={['container-x grid items-center gap-8 py-10 sm:py-14 lg:py-10', form && 'lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]']}>
+    <div class="mx-auto max-w-[460px] text-center lg:mx-0 lg:text-left">
+      <h1 class="text-[26px] leading-[31px] font-bold sm:text-3xl sm:leading-tight lg:text-[34px] lg:leading-[48px] xl:text-[42px] xl:leading-[60px]">{title}</h1>
+      <p class="mx-auto my-5 max-w-[382px] leading-7 text-line lg:mx-0 lg:my-[25px]">{text}</p>
+      {button && <a href="/contact" class="btn !bg-white !text-heading">{button}</a>}
+      {rating && (
+        <>
+          <p class="mt-6 text-[16px] leading-[16px] lg:mt-[40px]"><img src="/images/icons/stars.svg" alt="5 stars" class="inline mr-[10px]" />4.9/5 (1,200+ Review)</p>
+          <p class="mt-[15px] text-[16px] leading-[16px]"><img src="/images/icons/google.svg" alt="Google" class="inline mr-[10px]" />Rated by over happy customers</p>
+        </>
+      )}
     </div>
+    {form && (
+      <div class="mx-auto w-full max-w-[400px] lg:mx-0">
+        <ServiceForm />
+      </div>
+    )}
   </div>
 </section>

@@ -15,6 +15,7 @@ const input = "mt-[10px] block w-full border-2 border-line px-[13px] placeholder
     title="Let’s Make Your Move Easy!"
     text="Have questions or need a moving quote? Our team is ready to help! Get in touch for a smooth, stress-free move."
     image="/images/hero/contact.jpg"
+    mobileImage="/images/hero/mobile/contact.jpg"
     button="Get a Free Quote"
     rating={false}
   />
@@ -34,23 +35,42 @@ const input = "mt-[10px] block w-full border-2 border-line px-[13px] placeholder
       class="relative z-0 mt-[35px] h-[360px] w-full lg:h-[590px] [&_.leaflet-tile-pane]:grayscale"
     ></div>
 
-    <form class="relative z-10 mx-auto -mt-16 max-w-[603px] border-[6px] border-line bg-white p-5 md:p-[40px] lg:-mt-[324px]">
-      {fields.map((f) => (
-        <label class="mb-[20px] block text-base leading-[26px]">
-          {f.label}
-          <input name={f.label} type={f.type} required placeholder={f.placeholder} class:list={[input, "h-[48px]"]} />
-        </label>
-      ))}
-
-      <label class="block text-base leading-6">
-        Message
-        <textarea name="Message" required placeholder="Enter Message" class:list={[input, "h-[120px] resize-none py-[11px]"]}></textarea>
+  <form id="contact-form" novalidate class="relative z-10 mx-auto -mt-16 max-w-[603px] border-[6px] border-line bg-white p-5 md:p-[40px] lg:-mt-[324px]">
+  {fields.map((f, i) => (
+    <div class="mb-[20px]">
+      <label class="block text-base leading-[26px]">
+        {f.label}
+        <input
+          name={f.label}
+          type={f.type}
+          required
+          placeholder={f.placeholder}
+          aria-describedby={`error-${i}`}
+          class:list={[input, "h-[48px] aria-[invalid=true]:!border-red-600"]}
+        />
       </label>
+      <p id={`error-${i}`} class="mt-[6px] hidden text-sm text-red-600" aria-live="polite"></p>
+    </div>
+  ))}
 
-      <div class="mt-[40px] text-center">
-        <button class="btn">Send</button>
-      </div>
-    </form>
+  <div>
+    <label class="block text-base leading-6">
+      Message
+      <textarea
+        name="Message"
+        required
+        placeholder="Enter Message"
+        aria-describedby="error-message"
+        class:list={[input, "h-[120px] resize-none py-[11px] aria-[invalid=true]:!border-red-600"]}
+      ></textarea>
+    </label>
+    <p id="error-message" class="mt-[6px] hidden text-sm text-red-600" aria-live="polite"></p>
+  </div>
+
+  <div class="mt-[40px] text-center">
+    <button class="btn">Send</button>
+  </div>
+</form>
   </section>
 </Layout>
 
@@ -70,4 +90,42 @@ const input = "mt-[10px] block w-full border-2 border-line px-[13px] placeholder
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
+</script>
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const controls = form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
+
+  function validate(el: HTMLInputElement | HTMLTextAreaElement) {
+    const value = el.value.trim();
+    let message = "";
+
+    if (!value) {
+      message = `${el.name} is required.`;
+    } else if (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      message = "Please enter a valid email address.";
+    }
+
+    const error = document.getElementById(el.getAttribute("aria-describedby") ?? "");
+    if (error) {
+      error.textContent = message;
+      error.classList.toggle("hidden", !message);
+    }
+    el.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  }
+
+  controls?.forEach((el) => {
+    el.addEventListener("blur", () => validate(el));
+    el.addEventListener("input", () => {
+      if (el.getAttribute("aria-invalid") === "true") validate(el);
+    });
+  });
+
+  form?.addEventListener("submit", (event) => {
+    const invalid = Array.from(controls ?? []).filter((el) => !validate(el));
+    if (invalid.length) {
+      event.preventDefault();
+      invalid[0].focus();
+    }
+  });
 </script>
