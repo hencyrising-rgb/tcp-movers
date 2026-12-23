@@ -17,13 +17,13 @@ const { title, text, image, mobileImage, button = 'Let’s Talk!', form = false,
 
   <div class:list={['container-x grid items-center gap-8 py-10 sm:py-14 lg:py-10', form && 'lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]']}>
     <div class="mx-auto max-w-[460px] text-center lg:mx-0 lg:text-left">
-      <h1 class="text-[26px] leading-[31px] font-bold sm:text-3xl sm:leading-tight lg:text-[34px] lg:leading-[48px] xl:text-[42px] xl:leading-[60px]">{title}</h1>
+      <h1 class="text-[26px] leading-[31px] font-bold sm:text-3xl sm:leading-tight lg:text-[34px] lg:leading-[48px] xl:text-[42px] xl:leading-[60px] text-[#F3F3F4 ]">{title}</h1>
       <p class="mx-auto my-5 max-w-[382px] leading-7 text-line lg:mx-0 lg:my-[25px]">{text}</p>
       {button && <a href="/contact" class="btn !bg-white !text-heading">{button}</a>}
       {rating && (
         <>
-          <p class="mt-6 text-[16px] leading-[16px] lg:mt-[40px]"><img src="/images/icons/stars.svg" alt="5 stars" class="inline mr-[10px]" />4.9/5 (1,200+ Review)</p>
-          <p class="mt-[15px] text-[16px] leading-[16px]"><img src="/images/icons/google.svg" alt="Google" class="inline mr-[10px]" />Rated by over happy customers</p>
+          <p class="text-[#E7E7E8] mt-6 text-[16px] leading-[16px] lg:mt-[40px]"><img src="/images/icons/stars.svg" alt="5 stars" class="inline mr-[12px]" />4.9/5 (1,200+ Review)</p>
+          <p class="text-[#E7E7E8] mt-[15px] text-[16px] leading-[16px]"><img src="/images/icons/google.svg" alt="Google" class="inline mr-[10px]" />Rated by over happy customers</p>
         </>
       )}
     </div>

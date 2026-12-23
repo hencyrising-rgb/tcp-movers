@@ -46,7 +46,7 @@ const van = [
     </div>
 
     <!-- Mobile and tablet -->
-    <ul class="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:hidden">
+    <ul class="mt-[35px] grid grid-cols-2 gap-6 sm:grid-cols-3 lg:hidden">
       {van.map((v, i) => (
         <li class="flex flex-col items-center justify-end gap-3 text-center text-body">
           <img src={`/images/van/step-${i + 1}.png`} alt="" class="max-h-[110px] max-w-full object-contain" />
@@ -56,14 +56,14 @@ const van = [
     </ul>
 
     <!-- Desktop -->
-    <div class="hidden lg:block mt-8">
+    <div class="hidden lg:block mt-[35px]">
       <div class="relative h-[131px]" aria-hidden="true">
         {van.map((v, i) => (
           <img src={`/images/van/step-${i + 1}.png`} alt="" class:list={['absolute bottom-0 h-auto', v.pos]} />
         ))}
       </div>
 
-      <ol class="mt-6 flex items-center pl-[10px] pr-[5.7%] text-[20px] leading-[30px] text-body">
+      <ol class="mt-5 flex items-center pl-[10px] pr-[5.7%] text-[20px] leading-[30px] text-body">
         {van.map((v, i) => (
           <li class:list={['flex items-center', i > 0 && 'flex-auto']}>
             {i > 0 && (
