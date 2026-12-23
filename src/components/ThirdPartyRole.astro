@@ -1,0 +1,62 @@
+---
+const notes = [
+  "Items that require specialty care",
+  "Specialty services that need to be performed prior or after the move- services that require a handyman or service specialists, like plumber, electrician, painter etc.",
+];
+
+const criteria = [
+  "Strong customer service values",
+  "Background checks on technicians",
+  "Valid licensing",
+  "Insurance",
+  "ISO certification – this certification demonstrates the ability to provide products and services that meet customer and regulatory requirements.",
+];
+
+const check = "M9.23 17.72a.21.21 0 0 1-.28-.11L1.33 9.36a.38.38 0 0 1 .28-.64h3.67c.11 0 .22.05.29.13l2.55 2.93c.27-.59.81-1.57 1.74-2.76 1.38-1.76 3.95-4.36 8.34-6.7a.38.38 0 0 1 .42.64c-.02.01-1.71 1.35-3.66 3.79-1.8 2.25-4.18 5.93-5.36 10.68a.38.38 0 0 1-.37.29z";
+---
+
+<section class="section container-x">
+  <h2 class="title mb-[35px] text-center">What Role Does A Third-Party Have?</h2>
+
+  <div class="grid items-center gap-8 lg:grid-cols-[1fr_575px] lg:gap-[40px]">
+    <img src="/images/handyman/list.png" alt="TPC Movers team wrapping furniture" class="mx-auto" />
+
+    <div class="space-y-[20px] text-base leading-[28px] text-muted lg:text-[20px] lg:leading-[30px]">
+      <p>
+        Once received authorization for a new move, we schedule a survey. Except the moving process “big picture”, the surveyor also goes deeper and takes notes of:
+      </p>
+
+      <ul class="space-y-[12px]">
+        {notes.map((t) => (
+          <li class="flex gap-[8px]">
+            <svg class="mt-[5px] shrink-0" width="20" height="20" viewBox="0 0 20 20" fill="#0D1018" aria-hidden="true">
+              <path d={check} />
+            </svg>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p>
+        That’s where the role of the third-party/handy-man comes in – TPC MOVERS coordinates with a third-party provider, as these services require a specific skill set and domain expertise.
+      </p>
+
+      <p>We look for certain criteria in their third-party service providers:</p>
+
+      <ul class="space-y-[12px]">
+        {criteria.map((t) => (
+          <li class="flex gap-[8px]">
+            <svg class="mt-[5px] shrink-0" width="20" height="20" viewBox="0 0 20 20" fill="#0D1018" aria-hidden="true">
+              <path d={check} />
+            </svg>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p>
+        Holding third-parties to a high standard protects all of us, but most importantly you, your family and your belongings, keeping the moving process safe and smooth.
+      </p>
+    </div>
+  </div>
+</section>

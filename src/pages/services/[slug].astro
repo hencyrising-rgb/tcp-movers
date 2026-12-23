@@ -8,6 +8,9 @@ import Process from "../../components/Process.astro";
 import ServiceCards from "../../components/ServiceCards.astro";
 import { services } from "../../data/site";
 import { pages } from "../../data/pages";
+import TrustedService from "../../components/TrustedService.astro";
+import ThirdPartyRole from "../../components/ThirdPartyRole.astro";
+import SpecialtyServices from "../../components/SpecialtyServices.astro";
 export const getStaticPaths = () =>
   Object.keys(pages).map((slug) => ({ params: { slug } }));
 const { slug } = Astro.params as { slug: string };
@@ -25,45 +28,57 @@ const badges = [
 <Layout title={p.h}>
   <Hero form title={p.h} text={p.intro} image={`/images/hero/${slug}.jpg`} />
   {slug === "home-moving" && (
-  <div class="container-x relative z-10 mt-6 xl:-mt-[62px]">
-    <ul class="grid border-[5px] border-line bg-white sm:grid-cols-2 lg:min-h-[124px] lg:grid-cols-[276fr_305fr_305fr_274fr] lg:py-[24px]">
-      {badges.map((b, i) => {
-        const [title, text] = b.split("|");
-        return (
-          <li class:list={[
-            "relative flex items-start gap-5 p-5 lg:py-0 lg:pr-3",
-            i === 0 ? "lg:pl-[30px]" : "lg:pl-[55px]",
-          ]}>
-            {i > 0 && (
-              <span class="absolute left-0 top-1/2 hidden h-[65px] w-px -translate-y-1/2 bg-[#CFD0D2] lg:block" aria-hidden="true" />
-            )}
-            <img src={`/images/icons/badge-${i + 1}.svg`} alt="" class="mt-[5px] shrink-0" />
-            <div>
-              <p class="text-base font-semibold leading-6">{title}</p>
-              <p class="max-w-[145px] text-sm leading-5 text-muted">{text}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  </div>
-)}
+    <div class="container-x relative z-10 mt-6 xl:-mt-[62px]">
+      <ul class="grid border-[5px] border-line bg-white sm:grid-cols-2 lg:min-h-[124px] lg:grid-cols-[276fr_305fr_305fr_274fr] lg:py-[30px]">
+        {badges.map((b, i) => {
+          const [title, text] = b.split("|");
+          return (
+            <li
+              class:list={[
+                "relative flex items-start gap-[15px] p-5 lg:py-0 lg:pr-3",
+                i === 0 ? "lg:pl-[30px]" : "lg:pl-[55px]",
+              ]}
+            >
+              {i > 0 && (
+                <span
+                  class="absolute left-0 top-1/2 hidden h-[65px] w-px -translate-y-1/2 bg-[#CFD0D2] lg:block"
+                  aria-hidden="true"
+                />
+              )}
+              <img
+                src={`/images/icons/badge-${i + 1}.svg`}
+                alt=""
+                class="mt-[5px] shrink-0"
+              />
+              <div>
+                <p class="text-base font-semibold leading-[18px]">{title}</p>
+                <p class="mt-[6px] max-w-[145px] text-sm leading-[20px] text-muted">
+                  {text}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )}
   <Testimonials />
   <ImageText title={p.aboutTitle} image={`/images/${slug}/about.jpg`}>
-  <div class="space-y-[15px] text-[20px] leading-[30px] text-muted">
-    {p.about.map((t) => (
-      <p>{t}</p>
-    ))}
-  </div>
-</ImageText>
+    <div class="space-y-[15px] text-[20px] leading-[30px] text-muted">
+      {p.about.map((t) => (
+        <p>{t}</p>
+      ))}
+    </div>
+  </ImageText>
   <FeatureCards title={p.whyTitle} items={cards(p.why, "why")} />
-  {slug === "vehicle-transport" && p.extra && (
-    <FeatureCards
-      cols={2}
-      title={p.extra.title}
-      items={cards(p.extra.items, "extra")}
-    />
-  )}
+{slug === "vehicle-transport" && p.extra && (
+  <FeatureCards
+    cols={2}
+    gap="gap-[20px]"
+    title={p.extra.title}
+    items={cards(p.extra.items, "extra")}
+  />
+)}
   {p.steps && (
     <Process
       title={p.procTitle}
@@ -74,41 +89,74 @@ const badges = [
   {slug !== "vehicle-transport" && slug !== "handyman" && p.extra && (
     <FeatureCards
       cols={2}
+      gap={slug === "storage" ? "gap-[20px]" : undefined}
       title={p.extra.title}
       items={cards(p.extra.items, "extra")}
+      titleClass="!text-[24px] !leading-[24px]"
     />
   )}
-  {p.list && (
+  {slug === "office-relocation" && <TrustedService />}
+
+  {slug === "handyman" && <ThirdPartyRole />}
+
+{p.list && slug !== "office-relocation" && slug !== "handyman" && (
     <section class="section container-x grid items-center gap-10 lg:grid-cols-2">
-      <img
-        src={`/images/${slug}/list.jpg`}
-        alt={p.list.title}
-      />
+      <img src={`/images/${slug}/list.jpg`} alt={p.list.title} />
       <div>
-        <h2 class="mb-3 text-xl font-bold">{p.list.title}</h2>
-        <p class="mb-3 text-lg text-muted">{p.list.intro}</p>
-        <ul class="space-y-2 text-muted">
+        <h2 class="mb-[15px] text-[24px] leading-[24px] font-bold">{p.list.title}</h2>
+        <p class="mb-[25px] text-[20px] leading-[30px] text-muted">{p.list.intro}</p>
+        <ul class="space-y-[20px] text-muted text-[20px] leading-[20px]">
           {p.list.items.map((t) => (
-            <li>✔ {t}</li>
+            <li class="flex gap-[8px]">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9.22996 17.7247C9.17691 17.7247 9.12443 17.7137 9.07583 17.6924C9.02722 17.6712 8.98354 17.6401 8.94754 17.6011L1.33265 9.36399C1.28189 9.30907 1.24824 9.24055 1.23581 9.16681C1.22339 9.09306 1.23273 9.0173 1.2627 8.94878C1.29267 8.88026 1.34196 8.82197 1.40455 8.78104C1.46713 8.7401 1.54029 8.7183 1.61508 8.71829H5.28046C5.33549 8.7183 5.38988 8.73011 5.43996 8.75293C5.49004 8.77575 5.53465 8.80904 5.57077 8.85056L8.11569 11.7784C8.39073 11.1905 8.92315 10.2116 9.85746 9.01872C11.2387 7.25526 13.8078 4.66176 18.2034 2.32052C18.2883 2.27528 18.3872 2.26354 18.4804 2.28762C18.5736 2.31169 18.6543 2.36984 18.7068 2.45057C18.7592 2.5313 18.7794 2.62875 18.7635 2.72368C18.7475 2.8186 18.6966 2.9041 18.6207 2.96329C18.6039 2.97641 16.9092 4.31103 14.9587 6.7556C13.1636 9.00522 10.7774 12.6837 9.60319 17.4325C9.58256 17.516 9.53459 17.5901 9.46692 17.6431C9.39925 17.696 9.31579 17.7248 9.22984 17.7248L9.22996 17.7247Z"
+                  fill="#0D1018"
+                />
+              </svg>{" "}
+              {t}
+            </li>
           ))}
         </ul>
       </div>
     </section>
   )}
-  {slug === "handyman" && p.extra && (
-    <FeatureCards title={p.extra.title} items={cards(p.extra.items, "extra")} />
-  )}
-  {p.faq && (
-    <section class="section container-x !max-w-2xl">
-      <h2 class="title mb-6 text-center">Frequently Asked Question</h2>
-      {p.faq.map((f, i) => (
-        <details name="faq" open={i === 0} class="card mb-3 p-4">
-          <summary class="font-semibold">{f.split("|")[0]}</summary>
-          <p class="mt-3 text-muted">{f.split("|")[1]}</p>
-        </details>
-      ))}
-    </section>
-  )}
+ {slug === "handyman" && <SpecialtyServices />}
+{p.faq && (
+  <section class="section container-x">
+    <div class="mx-auto max-w-[830px]">
+      <h2 class="title mb-[30px] text-center">Frequently Asked Question</h2>
+
+      <div class="space-y-[35px]">
+        {p.faq.map((f, i) => {
+          const [question, answer] = f.split("|");
+          return (
+            <details name="faq" open={i === 0} class="group">
+              <summary class="flex min-h-[70px] cursor-pointer list-none items-center justify-between gap-4 border-[6px] border-line bg-white px-[24px] py-3 text-muted group-open:border-heading group-open:bg-heading group-open:text-white [&::-webkit-details-marker]:hidden">
+                <span class="text-base font-semibold leading-7 sm:text-[20px]">{question}</span>
+
+                <svg class="shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M0 8h16" stroke="currentColor" stroke-width="1.6" />
+                  <path class="group-open:hidden" d="M8 0v16" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </summary>
+
+              <p class="px-[30px] pt-[20px] text-base leading-[30px] text-muted sm:text-[18px]">
+                {answer}
+              </p>
+            </details>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+)}
   <section class="section container-x">
     <h2 class="title mb-8 text-center">
       Additional Services to Enhance Your Move

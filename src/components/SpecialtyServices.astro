@@ -1,0 +1,66 @@
+---
+const services = [
+  {
+    title: "Handyman",
+    points: [
+      "Advance knowledge services for assembling/ disassembling furniture",
+      "Custom-made professional crating for fragile items and expensive art",
+      "Wall/ceiling painting and advanced renovation knowledge for small and medium-size projects",
+    ],
+  },
+  {
+    title: "Plumber",
+    points: [
+      "Connection/disconnection of in-house appliances that required specialized knowledge, like washing machines,dishwashers etc.",
+      "Installation of new or used sanitary equipment, including showers, bathtubs, sinks, and toilets.",
+      "Unclogging pipes",
+    ],
+  },
+  {
+    title: "Electrician",
+    subtitle: "Fixing in-house electrical installation and fuses",
+    points: [
+      "Connection of in-house appliances to the power source – that required licensed technicians",
+      "Replacement and installation of sockets, light bulbs, chandeliers",
+      "Air conditioning installation or relocation",
+    ],
+  },
+  {
+    title: "Cleaners",
+    points: [
+      "Refreshing house/office cleaning services",
+      "Window cleaning",
+      "Upholstery and carpets deep cleaning",
+    ],
+  },
+  {
+    title: "Insurance",
+    points: [
+      "Even with the best staff, systems and processes in place, we cannot defend against every risk.",
+      "Therefore, with us – you benefit from “Goods in Transit” and “Storage” insurance services right from the first second.",
+    ],
+  },
+];
+---
+
+<section class="section container-x">
+  <h2 class="title mb-[35px] text-center lg:mb-[80px]">
+    What Specialty Service Does Our Third-Party Providers?
+  </h2>
+
+  <div class="flex flex-wrap justify-center gap-[30px]">
+    {services.map((s, i) => (
+      <article class="w-full border-[6px] border-line bg-white p-[15px] sm:w-[calc((100%-30px)/2)] lg:w-[calc((100%-60px)/3)]">
+        <img
+          src={`/images/icons/handyman-extra-${i + 1}.svg`}
+          alt={s.title}
+        />
+        <h3 class="mt-[20px] text-[18px] font-semibold leading-[26px]">{s.title}</h3>
+        {s.subtitle && <p class="text-sm leading-6 text-muted">{s.subtitle}</p>}
+        <ul class="mt-[15px] list-disc space-y-[15px] pl-[20px] text-sm leading-[24px] text-muted">
+          {s.points.map((point) => <li>{point}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>

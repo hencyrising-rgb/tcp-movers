@@ -26,7 +26,7 @@ export const pages: Record<string, P> = {
     whyTitle: "Why Choose TPC Movers for Your Home Move?",
     why: [
       "Expert Movers|Skilled professionals ensure safe, efficient transportation of belongings.",
-      "Tailored Solutions|We customize moving plans to fit your specific needs.",
+      "Tailored Solutions|We customize moving plans to fit your specific needs, whether you're relocating locally or internationally.",
       "Secure Packing|High-quality materials and expert techniques keep your valuables safe.",
       "Timely Service|We ensure punctuality and efficiency.",
       "Fair Pricing|Transparent rates with no hidden fees.",
@@ -42,160 +42,202 @@ export const pages: Record<string, P> = {
 ],
     related: [1, 2, 3],
   },
-  "office-relocation": {
-    h: "Effortless Office Relocation!",
-    intro: "Smooth, secure & hassle-free office moves with minimal downtime.",
-    aboutTitle: "Moving Made Easy with TPC Movers",
-    about: [
-      "At TPC Movers, we offer a comprehensive range of office relocation services designed to ensure a smooth and efficient move for your business.",
-      "We also provide secure storage solutions for items that need to be temporarily stored during the move.",
-    ],
-    whyTitle: "Why Choose TPC Movers for Your Office Move?",
-    why: [
-      "Expertise & Experience|10 years of experience in office relocations.",
-      "Minimized Disruption|We work efficiently to minimize downtime.",
-      "Tailored Solutions|Services that meet your unique needs.",
-      "Comprehensive Services|A complete relocation solution.",
-      "Moving Coordinator|A dedicated coordinator manages every detail.",
-      "International Expertise|Local and international office relocations.",
-    ],
-    procTitle: "Our Office Relocation Process",
-    steps: [
-      "Plan & Quote|On-site assessment, free estimate.",
-      "Tailored Plan|Customized move plan.",
-      "Pack & Move|Secure packing, safe transport.",
-      "Quick Setup|We quickly set up furniture, equipment, and IT.",
-      "After Support|Ongoing support.",
-    ],
-    list: {
-      title: "A Trusted Office Relocation Service",
-      intro: "",
-      items: [
-        "Minimal Downtime: our teams work fast to get you back to full throttle.",
-        "Flexible scheduling: we work on a schedule that matches yours.",
-        "Straightforward Pricing: no hidden charges, no unexpected additions.",
-      ],
-    },
-    related: [2, 3, 4],
+ "office-relocation": {
+  h: "Effortless Office Relocation!",
+
+  intro:
+    "Smooth, secure & hassle-free office moves with minimal downtime.",
+
+  aboutTitle: "Moving Made Easy with TPC Movers",
+
+  about: [
+    "At TPC Movers, we offer a comprehensive range of office relocation services designed to ensure a smooth and efficient move for your business. Whether you're relocating within Cyprus or internationally, our expert team is equipped to handle every aspect of the move. From careful packing and transport of office furniture, equipment, and documents to furniture disassembly and reassembly, we take care of all the logistics. We also specialize in IT and equipment relocation, ensuring your valuable technology and servers are safely transported and set up in your new office space.",
+
+    "In addition to our packing and transport services, we provide secure storage solutions to accommodate any items that may need to be temporarily stored during the move. Our team works quickly and efficiently to minimize downtime and disruption to your operations, ensuring your office is up and running as soon as possible."
+  ],
+
+  whyTitle: "Why Choose TPC Movers for Your Office Move?",
+
+  why: [
+    "Expertise & Experience|With 10 years of experience, we specialize in office relocations, ensuring professionalism and care.",
+    "Minimized Disruption|We work efficiently to minimize downtime, allowing your business to continue operations smoothly.",
+    "Tailored Solutions|We tailor our services to meet your unique needs, ensuring a smooth, efficient office move.",
+    "Comprehensive Services|We handle all aspects of your office move, providing a complete relocation solution.",
+    "Moving Coordinator|A dedicated coordinator will manage every detail, ensuring a smooth office move.",
+    "International Expertise|TPC Movers expertly handles local and international office relocations, ensuring safe transport."
+  ],
+
+  procTitle: "Our Office Relocation Process",
+
+  steps: [
+    "Plan & Quote|On-site assessment, free estimate, and smooth relocation.",
+    "Tailored Plan|Customized move plan for efficient, organized relocation.",
+    "Pack & Move|Secure packing, safe transport, and timely office relocation.",
+    "Quick Setup|We quickly set up furniture, equipment, and IT.",
+    "After Support|Ongoing support to ensure a smooth office transition."
+  ],
+
+  list: {
+    title: "A Trusted Office Relocation Service",
+
+    intro: "",
+
+    items: [
+      "Minimal Downtime: No business can afford to be out of operation for long. Our highly efficient teams work fast to ensure our clients get back to full throttle as close to immediately as possible.",
+
+      "Flexible scheduling: It can be difficult for a business to find the right time to make the move. We work with our clients on a schedule that matches when they can, not when we want.",
+
+      "Straightforward Pricing: No hidden charges, no unexpected additions."
+    ]
   },
-  "commercial-moves": {
-    h: "Seamless & Stress-Free Commercial Moves",
-    intro:
-      "Relocating your business? From offices and retail spaces to warehouses and restaurants, we ensure a smooth transition.",
-    aboutTitle: "Seamless & Efficient Business Relocation with TPC Movers",
-    about: [
-      "Relocating a business requires careful planning, expertise, and efficiency to minimize downtime.",
-      "Whether you’re moving a shop, office, restaurant, warehouse or kindergarten, our team ensures minimal disruption.",
-    ],
-    whyTitle: "Comprehensive Commercial Moving Services",
-    why: [
-      "Decade of Expertise|Over 10 years of commercial relocations.",
-      "Reduced Downtime|Quick and efficient relocation.",
-      "Tailored Moving Plans|Plans that fit your needs.",
-      "Secure Transport|Quality packing and safe transport.",
-      "Move Manager|A dedicated coordinator manages your move.",
-      "Global Moves|Local and global logistics.",
-    ],
-    procTitle: "Our Commercial Moves Process",
-    steps: [
-      "Office Move|From packing to setup.",
-      "Showroom Moves|Retail relocation for shops and showrooms.",
-      "Hospitality Moves|Safe transport of equipment and fragile items.",
-      "Warehouse Move|Heavy lifting & logistics.",
-      "Edu & Health|We move schools and clinics.",
-    ],
-    related: [3, 4, 5],
+
+  related: [2, 3, 4],
+},
+ "commercial-moves": {
+  h: "Seamless & Stress-Free Commercial Moves",
+
+  intro:
+    "Relocating your business? From offices and retail spaces to warehouses and restaurants, TPC Movers ensures a smooth, efficient, and hassle-free transition—locally or internationally.",
+
+  aboutTitle: "Seamless & Efficient Business Relocation with TPC Movers",
+
+  about: [
+    "Relocating a business, whether a small workshop or a large showroom, requires careful planning, expertise, and efficiency to minimize downtime and ensure a smooth transition. At TPC Movers, we specialize in national and international commercial moves, aligning our logistics knowledge, resources, and industry expertise to accommodate your unique business needs.",
+
+    "Whether you're moving a shop, office, restaurant, warehouse, exhibition, or even a kindergarten, our experienced team ensures a stress-free relocation with minimal disruption to your operations."
+  ],
+
+  whyTitle: "Comprehensive Commercial Moving Services",
+
+  why: [
+    "Decade of Expertise|With over 10 years of experience, we ensure seamless commercial relocations for all businesses.",
+    "Reduced Downtime|Our team relocates businesses quickly and efficiently, minimizing disruptions for fast operations.",
+    "Tailored Moving Plans|Every business is unique; we customize moving plans to fit your needs perfectly.",
+    "Secure Transport|We use quality packing and expert techniques for safely transporting all equipment.",
+    "Move Manager|A dedicated coordinator manages your move, ensuring seamless communication and ease.",
+    "Global Moves|We manage local and global logistics for seamless commercial relocations."
+  ],
+
+  procTitle: "Our Commercial Moves Process",
+
+  steps: [
+    "Office Move|Office moves made easy, from packing to setup.",
+    "Showroom Moves|Expert retail relocation for shops, showrooms, and merchandise.",
+    "Hospitality Moves|Safe transport of equipment, furniture, and fragile items.",
+    "Warehouse Move|Expert warehouse relocation with heavy lifting & logistics.",
+    "Edu & Health|We move schools, clinics, furniture, and equipment."
+  ],
+
+  related: [3, 4, 5],
+},
+ "international-relocation": {
+  h: "Hassle-Free International Relocation with TPC Movers",
+
+  intro:
+    "Moving abroad? Let us handle the logistics! From packing and customs clearance to secure shipping and delivery, we ensure a smooth transition anywhere in the world.",
+
+  aboutTitle: "Seamless Global Moving Solutions with TPC Movers",
+
+  about: [
+    "Relocating internationally? Whether you're moving for work, family, or a fresh start, TPC Movers ensures a smooth and stress-free transition. We handle everything—from packing and customs clearance to shipping and delivery—so you can focus on settling into your new home.",
+    "Moving across borders requires expert planning, compliance with international regulations, and careful handling of your belongings. With over 10 years of experience, our dedicated team and global network of trusted partners provide a reliable, hassle-free moving experience."
+  ],
+
+  whyTitle: "Why Choose TPC Movers for Your International Move?",
+
+  why: [
+    "Full Management|We handle everything—packing, shipping, customs, and delivery—for a seamless relocation.",
+    "Dedicated Coordinator|A single point of contact guides you through each step of your move.",
+    "Secure Packing|We use high-quality materials to protect fragile and valuable items during transit.",
+    "Customs Support|Expert assistance with paperwork, import/export regulations, and compliance procedures.",
+    "Global Network|Reliable shipping partners ensure safe and timely international transportation.",
+    "Storage Solutions|Short- and long-term secure storage options available for your belongings."
+  ],
+
+  procTitle: "Our International Relocation Process",
+
+  steps: [
+    "Plan Setup|We assess needs, plan timelines, and ensure smooth moving.",
+    "Safe Packing|Experts use premium materials to protect valuables in transit.",
+    "Ship & Clear|We handle logistics, documentation, customs for smooth relocation.",
+    "Secure Storage|Safe, secure storage solutions for short- or long-term needs.",
+    "Move & Settle|We handle delivery, assembly unpacking for a smooth move."
+  ],
+
+  related: [4, 5, 6],
+},
+ storage: {
+  h: "Safe & Secure Storage Solutions in Limassol",
+
+  intro:
+    "Need extra space? Our climate-controlled, secure storage units protect your belongings, whether for short-term or long-term storage.",
+
+  aboutTitle: "Seamless Storage Services with TPC Movers",
+
+  about: [
+    "At TPC Movers, we offer secure, flexible, and hassle-free storage solutions tailored to meet your needs. Whether you require short-term storage during a move or long-term solutions for household or business items, our climate-controlled facilities in Limassol ensure maximum protection for your belongings. With 24/7 surveillance, advanced security systems, and controlled access, you can trust that your possessions are stored in a safe and monitored environment.",
+    "Our team of experts handles packing, transportation, and storage, making the process completely stress-free. From furniture and personal belongings to office equipment, archives, and delicate valuables, we provide customized storage solutions for every requirement."
+  ],
+
+  whyTitle: "Why Choose TPC Movers for Storage Services?",
+
+  why: [
+    "Secure Storage|24/7 surveillance, climate control, and high-security facilities for maximum protection.",
+    "Flexible Options|Short-term or long-term storage solutions tailored to your unique needs.",
+    "Professional Handling|Expert packing and transportation ensure safe storage of your belongings.",
+    "Easy Access|Convenient retrieval and delivery options for hassle-free storage management.",
+    "Affordable Pricing|Cost-effective storage plans with no hidden fees or extra charges.",
+    "Customized Solutions|Storage for furniture, documents, valuables, and business inventory of any size."
+  ],
+
+  procTitle: "Our Simple Storage Services Process",
+
+  steps: [
+    "Request Quote|Get a free estimate tailored to your storage needs.",
+    "Pack Items|Our experts pack and prepare your belongings for storage.",
+    "Secure Transport|We safely transport your items to our storage facility.",
+    "Safe Storage|Your belongings are stored securely in a climate-controlled unit.",
+    "Easy Retrieval|Access your items anytime with flexible pickup and delivery."
+  ],
+
+  extra: {
+    title: "The key features of our professional storage service",
+
+    items: [
+      "Secure|All of our storage facilities are locked securely and access is only granted to our clients.",
+      "Safe|CCTV surveilled, our storage spaces are fire and flood proof, ensuring maximum protection against damage during unexpected events.",
+      "Controlled Environment|Possessions are stored in controlled environments, protecting them from either overly humid or dry conditions.",
+      "Insured Contents|Our facilities are insured, providing your possessions with our insurance policy benefit, just in case."
+    ]
   },
-  "international-relocation": {
-    h: "Hassle-Free International Relocation with TPC Movers",
-    intro:
-      "Moving abroad? Let us handle the logistics, from packing and customs clearance to shipping and delivery.",
-    aboutTitle: "Seamless Global Moving Solutions with TPC Movers",
-    about: [
-      "Whether you’re moving for work, family, or a fresh start, TPC Movers ensures a smooth and stress-free transition.",
-      "With over 10 years of experience, our team and global partners provide a reliable moving experience.",
-    ],
-    whyTitle: "Why Choose TPC Movers for Your International Move?",
-    why: [
-      "Full Management|Packing, shipping, customs, and delivery.",
-      "Dedicated Coordinator|A single point of contact.",
-      "Secure Packing|High-quality materials.",
-      "Customs Support|Help with paperwork and regulations.",
-      "Global Network|Reliable shipping partners.",
-      "Storage Solutions|Short- and long-term storage.",
-    ],
-    procTitle: "Our International Relocation Process",
-    steps: [
-      "Plan Setup|We assess needs and plan timelines.",
-      "Safe Packing|Premium materials protect valuables.",
-      "Ship & Clear|Logistics, documentation, customs.",
-      "Secure Storage|Short- or long-term storage.",
-      "Move & Settle|Delivery, assembly, unpacking.",
-    ],
-    related: [4, 5, 6],
-  },
-  storage: {
-    h: "Safe & Secure Storage Solutions in Limassol",
-    intro:
-      "Need extra space? Our climate-controlled, secure storage units protect your belongings.",
-    aboutTitle: "Seamless Storage Services with TPC Movers",
-    about: [
-      "We offer secure, flexible, and hassle-free storage solutions with 24/7 surveillance and controlled access.",
-      "Our experts handle packing, transportation, and storage.",
-    ],
-    whyTitle: "Why Choose TPC Movers for Storage Services?",
-    why: [
-      "Secure Storage|24/7 surveillance and climate control.",
-      "Flexible Options|Short-term or long-term.",
-      "Professional Handling|Expert packing and transportation.",
-      "Easy Access|Convenient retrieval and delivery.",
-      "Affordable Pricing|No hidden fees.",
-      "Customized Solutions|Storage for any size.",
-    ],
-    procTitle: "Our Simple Storage Services Process",
-    steps: [
-      "Request Quote|Get a free estimate.",
-      "Pack Items|We pack your belongings.",
-      "Secure Transport|Safe transport to our facility.",
-      "Safe Storage|Climate-controlled unit.",
-      "Easy Retrieval|Flexible pickup and delivery.",
-    ],
-    extra: {
-      title: "The key features of our professional storage service",
-      items: [
-        "Secure|Facilities are locked and access is only granted to clients.",
-        "Safe|CCTV surveilled, fire and flood proof.",
-        "Controlled Environment|Protected from humid or dry conditions.",
-        "Insured Contents|Our facilities are insured.",
-      ],
-    },
-    related: [4, 5, 7],
-  },
+
+  related: [4, 5, 7],
+},
   packing: {
     h: "Stress-Free Packing & Quality Supplies for a Safe Move",
     intro:
       "Protect your belongings with expert packing services and durable moving materials.",
     aboutTitle: "Professional Packing for a Stress-Free Move",
     about: [
-      "Our expert packing services ensure your belongings are protected throughout the journey.",
-      "Choose full packing, fragile-only packing, or crating for artwork and antiques.",
+      "At TPC Movers, we understand that packing is one of the most crucial aspects of any move. Whether you're relocating your home, office, or valuable items, our expert packing services ensure that your belongings are protected throughout the journey. Our high-quality packing materials and trained professionals guarantee the safety of everything from delicate glassware to heavy furniture.",
+      "We offer customizable packing solutions, allowing you to choose the level of assistance you need. Whether you want full packing, fragile-only packing, or crating for artwork and antiques, we provide tailored solutions that fit your requirements.",
     ],
     whyTitle: "Why Choose TPC Movers for Packing Services?",
     why: [
-      "Expert Handling|Trained professionals pack securely.",
-      "Premium Materials|High-quality packing materials.",
-      "Custom Solutions|Full, partial, or fragile-item packing.",
-      "Specialized Protection|Cushioning for delicate items.",
-      "Efficient Process|Smooth and organized.",
-      "Packing Supplies|Boxes, bubble wrap, tape and more.",
+      "Expert Handling|Our trained professionals use the best techniques to ensure your items are packed securely.",
+      "Premium Materials|We use high-quality packing materials designed to protect your belongings during transit.",
+      "Custom Solutions|Choose from full packing, partial packing, or fragile-item packing based on your needs.",
+      "Specialized Protection|Delicate items like artwork, glassware, and furniture are packed with specialized cushioning.",
+      "Efficient Process|Our team ensures a smooth and organized packing experience, saving you time and stress.",
+      "Packing Supplies|We provide packing boxes, bubble wrap, paper, tape, and other materials for those who prefer self-packing.",
     ],
     procTitle: "Our Packing Services & Supplies Process",
     steps: [
-      "Select Service|Full packing, partial packing, or supplies.",
-      "Expert Packing|Precision and care.",
-      "Fragile Safety|Special protection.",
-      "Safe Transport|Securely loaded items.",
-      "Easy Unpack|We help unpack and arrange.",
+      "Select Service|Choose full packing, partial packing, or supplies.",
+      "Expert Packing|Our professionals pack items with precision and care.",
+      "Fragile Safety|Special protection ensures delicate items remain undamaged.",
+      "Safe Transport|Securely loaded items reach their destination safely.",
+      "Easy Unpack|We help unpack, organize, and arrange items at your location.",
     ],
     related: [0, 1, 8],
   },
@@ -205,38 +247,39 @@ export const pages: Record<string, P> = {
       "Swift, secure, and hassle-free delivery for your small moving needs!",
     aboutTitle: "Reliable & Affordable Small Transport Solutions",
     about: [
-      "Whether you need to transport a single item or move office essentials, we provide a budget-friendly option.",
-      "Real-time tracking, no hidden fees, and flexible scheduling.",
+      "At TPC Movers, we understand that not every move requires a full-scale relocation service. Whether you need to transport a single item, relocate a small apartment, or move office essentials, our local small transport solutions provide a hassle-free and budget-friendly option. With a team of skilled professionals and a well-maintained fleet, we ensure your belongings are handled with care and delivered on time.",
+      "Our commitment to transparency and customer satisfaction sets us apart. With real-time tracking, no hidden fees, and flexible scheduling, you can trust us to deliver a smooth and efficient transport experience. No matter the size of your move, we offer tailored solutions to fit your needs, ensuring that your items arrive safely and securely at their destination.",
     ],
     whyTitle: "Why Choose TPC Movers for Small Transport?",
     why: [
-      "Flexible Service|Same-day or scheduled.",
-      "Safe Handling|Packed securely, handled with care.",
-      "Door Service|Pickup and delivery at your location.",
-      "Affordable Rates|Cost-effective solutions.",
-      "Versatile Moves|Furniture, appliances, equipment.",
-      "Reliable Tracking|Safe and efficient transport.",
+      "Flexible Service|Choose same-day or scheduled transport with flexible pickup & delivery options.",
+      "Safe Handling|Your items are packed securely and handled with care during transit.",
+      "Door Service|Enjoy hassle-free pickup and delivery right at your preferred location.",
+      "Affordable Rates|Cost-effective transport solutions designed for small moves & urgent deliveries.",
+      "Versatile Moves|Move small furniture, appliances, office equipment, and personal belongings effortlessly.",
+      "Reliable Tracking|Trust our experienced movers to transport your items safely & efficiently.",
     ],
     procTitle: "Our Local Small Transport Services Process",
     steps: [
-      "Choose Service|Full help or transport-only.",
-      "Book Online|Instant quote and pickup.",
-      "Move Safely|Movers collect your items.",
-      "Deliver & Unload|Safe arrival.",
-      "Unload & Assist|Help unloading.",
+      "Choose Service|Choose full moving help or transport-only service.",
+      "Book Online|Get an instant quote & schedule your pickup.",
+      "Move Safely|Our professional movers collect & transport your items.",
+      "Deliver & Unload|We ensure safe arrival at your chosen location.",
+      "Unload & Assist|Need help unloading? Our team can assist upon arrival.",
     ],
     extra: {
       title: "What Can We Transport?",
       items: [
-        "Furniture & Appliances|Small furniture and electronics.",
-        "Parcels & Packages|Parcels, boxes and shipments.",
-        "Tools & Equipment|Workshop tools and machinery.",
-        "Fragile & Special Items|Artwork, antiques and instruments.",
+        "Furniture & Appliances|Safe transport of small furniture, home essentials, and electronics.",
+        "Parcels & Packages|Fast delivery of parcels, boxes, and personal shipments.",
+        "Tools & Equipment|Secure handling of workshop tools, construction materials, and machinery.",
+        "Fragile & Special Items|Careful transport of artwork, antiques, musical instruments, and collectibles.",
       ],
     },
     list: {
       title: "Unrivalled Man & Van Service Guarantee",
-      intro: "We guarantee the highest quality of man and van services.",
+      intro:
+        "At TPC Movers, we guarantee the highest quality of man and van services that you could ever ask for. With our dedicated team, we'll ensure your move is as smooth and stress-free as possible. Whether you need something moved across Limassol or further afield, our experienced drivers will take the utmost care in getting your items safely from A to B. We also promise outstanding customer service so any questions or queries are addressed immediately with knowledgeable answers. Or you can select different segments as needed:",
       items: [
         "Suitable for Small Scale or Partial Moves",
         "Reliable Services at Affordable Prices",
@@ -249,7 +292,7 @@ export const pages: Record<string, P> = {
       ],
     },
     faq: [
-      "Help To Get Help With Small Moves?|You can book Man & Van services online. Movers and vans help with packing, loading, unloading and transportation.",
+      "Help To Get Help With Small Moves?|You can book Man & Van services online for assistance with local small transport needs. Professional movers and vans are available to help with packing, loading, unloading and transportation of belongings. The service provider will handle all aspects of the move for you.",
       "Why To Hire A Small Moves Service?|Add the answer here.",
     ],
     related: [1, 2, 3],
@@ -257,41 +300,42 @@ export const pages: Record<string, P> = {
   "vehicle-transport": {
     h: "Reliable Global Vehicle Shipping – Safe, Fast & Hassle-Free",
     intro:
-      "Moving a vehicle across borders? We provide secure, efficient, and affordable worldwide transport.",
+      "Moving a vehicle across borders? TPC Movers provides secure, efficient, and affordable worldwide vehicle transport. Whether it's a car, motorcycle, boat, or RV, we ensure a smooth and stress-free shipping experience.",
     aboutTitle: "Secure & Reliable Worldwide Vehicle Shipping",
     about: [
-      "We specialize in secure global vehicle transport for individuals and businesses.",
-      "Containerized, RoRo and air freight options, with customs, documentation and insurance.",
+      "Shipping your vehicle internationally requires a trusted partner who ensures safety, efficiency, and compliance at every step. At TPC Movers, we specialize in secure and hassle-free global vehicle transport, providing seamless shipping solutions for individuals and businesses. Whether you're moving overseas, buying a vehicle abroad, or need commercial fleet relocation, our comprehensive logistics network and expert handling guarantee a smooth experience from pickup to delivery.",
+      "With our advanced shipping options, including containerized transport, Roll-on/Roll-off (RoRo), and air freight, your vehicle is securely transported across borders with the highest safety standards. We manage customs clearance, documentation, and insurance coverage, so you can have complete peace of mind. From luxury cars and motorcycles to boats, caravans, and specialized vehicles, TPC Movers ensures timely and cost-effective delivery worldwide.",
     ],
     whyTitle: "Why Choose TPC Movers for Vehicle Transport?",
     why: [
-      "Worldwide Coverage|Shipping to and from nearly any country.",
-      "Safe & Secure|Advanced loading techniques.",
-      "Flexible Options|Methods for your budget.",
-      "Customs Assistance|Documentation and clearance.",
-      "Door Service|Pickup to final delivery.",
-      "Expert Movers|Years of expertise.",
+      "Worldwide Coverage|We safely ship vehicles to and from nearly any country worldwide with reliable service.",
+      "Safe & Secure|Advanced loading techniques & secure transport ensure your vehicle's safety.",
+      "Flexible Options|Choose from different shipping methods based on your needs & budget.",
+      "Customs Assistance|We handle documentation, clearance, and compliance for a stress-free process.",
+      "Door Service|We handle everything from pickup to final delivery, ensuring a smooth and stress-free move.",
+      "Expert Movers|Years of expertise in vehicle shipping for a smooth, reliable process.",
     ],
     extra: {
       title: "What We Transport",
       items: [
-        "Cars & SUVs|Luxury cars to family vehicles.",
+        "Cars & SUVs|We safely transport all vehicle types, from luxury cars to family vehicles, with expert care.",
         "Motorcycles|Fast delivery of parcels, boxes, and personal shipments.",
-        "Classic & Exotic Cars|Vintage, sports, and high-value vehicles.",
-        "Caravans & RVs|Recreational vehicles and mobile homes.",
+        "Classic & Exotic Cars|Specialized care for vintage, sports, and high-value vehicles.",
+        "Caravans & RVs|We handle recreational vehicles, fast-food trucks, and mobile homes.",
       ],
     },
     procTitle: "Our Local Small Transport Services Process",
     steps: [
-      "Get Quote|Share vehicle details.",
-      "Pick & Prep|We pick up and prepare.",
-      "Safe Transport|Sea, air, or land routes.",
-      "Clear Customs|We manage paperwork.",
-      "Final Delivery|Ready for pickup.",
+      "Get Quote|Share vehicle details, destination, and shipping preference.",
+      "Pick & Prep|We securely pick up and prepare your vehicle.",
+      "Safe Transport|Your vehicle is safely transported via sea, air, or land routes.",
+      "Clear Customs|We manage customs paperwork for a seamless process.",
+      "Final Delivery|Your vehicle arrives, ready for pickup or delivery.",
     ],
     list: {
       title: "TPC Movers can offer",
-      intro: "Door-to-door vehicle shipping, or select segments as needed:",
+      intro:
+        "Door-to-door vehicle shipping and transport services - meaning that all you have to do is schedule a time for your vehicle to be picked up, mark down your desired destination, give us the authorizations, and then arrive to reacquire your delivered vehicle from the destination point. Or you can select different segments as needed:",
       items: [
         "Inland transportation",
         "Secure loading/unloading",
@@ -304,52 +348,66 @@ export const pages: Record<string, P> = {
     related: [2, 3, 4],
   },
   handyman: {
-    h: "Expert Support for a Smooth Moving Experience",
+  h: "Expert Support for a Smooth Moving Experience",
+
+  intro:
+    "Moving involves more than just transporting boxes. Our trusted specialists provide expert assistance with installations, repairs, furniture assembly, and other specialty services to make your move seamless.",
+
+  aboutTitle: "Expert Support for a Smooth Moving Experience",
+
+  about: [
+    "Moving involves more than just transporting boxes—it requires expert handling of installations, repairs, and specialty services. At TPC Movers, we provide access to trusted third-party professionals who ensure every aspect of your move is seamless and stress-free. Whether you need furniture assembly, appliance installation, or home renovations, our handyman and specialist services have you covered.",
+    "From custom crating for fragile items to painting, renovation, and last-minute repairs, our specialists are here to help. We work only with certified professionals who meet strict quality standards, ensuring reliable, efficient, and safe services. With TPC Movers, you don’t have to juggle multiple service providers—we coordinate everything for you, giving you peace of mind while you settle into your new space."
+  ],
+
+  whyTitle: "Why Choose TPC Movers for Handyman & Specialist Services?",
+
+  why: [
+    "Trusted Professionals|Our technicians are licensed, fully insured, and background-checked to ensure safety and reliability.",
+    "Comprehensive Solutions|Furniture assembly, crating, plumbing, electrical work, and home repair services.",
+    "Seamless Coordination|We coordinate and oversee third-party services, ensuring a smooth and hassle-free experience.",
+    "Reliable & Efficient|We deliver high-quality work efficiently, meeting deadlines and staying within your budget.",
+    "Guaranteed Satisfaction|Customer-focused services tailored to your unique moving and specialty requirements.",
+    "Fast & Efficient|Fast and reliable service delivery for both urgent requests and scheduled tasks."
+  ],
+
+  procTitle: "Our Handyman & Specialist Services Process",
+
+  steps: [
+    "Request Service|Tell us what you need, and we'll handle the rest.",
+    "Expert Matching|We connect you with the best professionals for your job.",
+    "Swift Move|Our specialists complete the required tasks quickly and professionally.",
+    "Assured Quality|We ensure every service meets high industry standards.",
+    "Effortless Move|Stress-free moving with seamless, hassle-free services."
+  ],
+
+  list: {
+    title: "What Role Does A Third-Party Have?",
+
     intro:
-      "Moving involves more than transporting boxes; it requires expert installations, repairs, and specialty services.",
-    aboutTitle: "Expert Support for a Smooth Moving Experience",
-    about: [
-      "We provide access to trusted third-party professionals for furniture assembly, appliance installation and renovations.",
-      "We work only with certified professionals and coordinate everything for you.",
-    ],
-    whyTitle: "Why Choose TPC Movers for Vehicle Transport?",
-    why: [
-      "Trusted Professionals|Licensed, insured, and background-checked.",
-      "Comprehensive Solutions|Assembly, crating, plumbing, electrical work.",
-      "Seamless Coordination|We oversee third-party services.",
-      "Reliable & Efficient|On time and within budget.",
-      "Guaranteed Satisfaction|Services tailored to you.",
-      "Fast & Efficient|For urgent and scheduled tasks.",
-    ],
-    procTitle: "Our Local Small Transport Services Process",
-    steps: [
-      "Request Service|Tell us what you need.",
-      "Expert Matching|We connect you with professionals.",
-      "Swift Move|Tasks done quickly.",
-      "Assured Quality|High industry standards.",
-      "Effortless Move|Stress-free moving.",
-    ],
-    list: {
-      title: "What Role Does A Third-Party Have?",
-      intro: "We look for certain criteria in third-party providers:",
-      items: [
-        "Strong customer service values",
-        "Background checks on technicians",
-        "Valid licensing",
-        "Insurance",
-        "ISO certification",
-      ],
-    },
-    extra: {
-      title: "What Specialty Service Does Our Third-Party Providers?",
-      items: [
-        "Handyman|Furniture assembly, custom crating, painting and renovation.",
-        "Plumber|Appliance connection, sanitary installation, unclogging pipes.",
-        "Electrician|Appliances, sockets, lights, air conditioning.",
-        "Cleaners|House/office, window, upholstery and carpet cleaning.",
-        "Insurance|Goods in Transit and Storage insurance.",
-      ],
-    },
-    related: [3, 4, 5],
+      "We look for certain criteria in our third-party service providers to ensure reliable and professional assistance:",
+
+    items: [
+      "Strong customer service values",
+      "Background checks on technicians",
+      "Valid licensing",
+      "Insurance",
+      "ISO certification – this demonstrates the ability to provide products and services that meet customer and regulatory requirements."
+    ]
   },
+
+  extra: {
+    title: "What Specialty Services Do Our Third-Party Providers Offer?",
+
+    items: [
+      "Handyman|Furniture assembly, custom crating, painting, renovation, and general repair services.",
+      "Plumber|Appliance connections, sanitary installations, plumbing repairs, and unclogging pipes.",
+      "Electrician|Electrical installations, socket and lighting repairs, appliance connections, and air conditioning services.",
+      "Cleaners|House and office cleaning, window cleaning, upholstery cleaning, and carpet cleaning.",
+      "Insurance|Goods in Transit and Storage insurance to protect your belongings during the moving process."
+    ]
+  },
+
+  related: [3, 4, 5],
+},
 };

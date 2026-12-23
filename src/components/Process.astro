@@ -22,12 +22,12 @@ const headingPos = [
       const down = i % 2 === 1;
       return (
         <li class="relative flex w-full max-w-[280px] flex-col items-center gap-3 lg:block lg:h-[480px] lg:w-[204px]">
-          <h3 class:list={["text-lg lg:text-[20px] font-medium leading-7 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap", headingPos[i]]}>
+          <h3 class:list={["text-lg lg:text-[20px] font-medium md:leading-[20px] lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap", headingPos[i]]}>
             Step {i + 1}: {name}
           </h3>
 
           <div class:list={[
-            "flex items-center gap-[15px] lg:absolute lg:inset-x-0",
+            "flex items-center gap-[10px] lg:absolute lg:inset-x-0",
             down ? "flex-col-reverse lg:top-[calc(50%+45px)]" : "flex-col lg:bottom-[calc(50%+45px)]",
           ]}>
             <p class="text-base lg:text-lg leading-7 text-muted">{text}</p>
