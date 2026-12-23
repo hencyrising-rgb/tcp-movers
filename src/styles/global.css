@@ -11,17 +11,20 @@
   width: 100%;
   margin-inline: auto;
 
-  @media (min-width: 200px) {
-    max-width: 188px;
+  @media (min-width: 280px) {
+    max-width: 240px;
   }
 
-  @media (min-width: 300px) {
-    max-width: 286px;
+  @media (min-width: 320px) {
+    max-width: 280px;
   }
 
-  @media (min-width: 400px) {
+  @media (min-width: 380px) {
+    max-width: 320px;
+  }
+
+  @media (min-width: 490px) {
     max-width: 380px;
-    
   }
   @media (min-width: 580px) {
     max-width: 550px;
@@ -33,11 +36,11 @@
   }
 
   @media (min-width: 768px) {
-    max-width: 768px;
+    max-width: 715px;
   }
 
   @media (min-width: 1024px) {
-    max-width: 1024px;
+    max-width: 988px;
   }
 
   @media (min-width: 1280px) {
