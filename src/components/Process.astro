@@ -1,11 +1,57 @@
 ---
 const { title, steps, prefix } = Astro.props;
+
+// Figma heading position for each step
+const headingPos = [
+  "lg:top-[calc(50%+28px)]",
+  "lg:bottom-[calc(50%+26px)]",
+  "lg:top-[calc(50%+28px)]",
+  "lg:bottom-[calc(50%+37px)]",
+  "lg:top-[calc(50%+45px)]",
+];
 ---
+
 <section class="section container-x text-center">
-  <h2 class="title mb-8">{title}</h2>
-  <ol class="grid gap-8 lg:grid-cols-5 lg:gap-3">
-    {steps.map(([name, text]: string[], i: number) => <li class:list={['flex flex-col items-center gap-3', i % 2 && 'lg:flex-col-reverse lg:translate-y-16']}>
-      <p class="text-muted lg:min-h-18">{text}</p><img src={`/images/icons/${prefix}-step-${i + 1}.svg`} alt="" class="size-16" /><h3 class="font-semibold">Step {i + 1}: {name}</h3></li>)}
+  <h2 class="title mb-[38px]">{title}</h2>
+
+  <ol class="relative flex flex-col items-center gap-10 lg:flex-row lg:justify-between lg:gap-0">
+    <!-- Horizontal line -->
+    <li class="absolute inset-x-0 top-1/2 hidden h-2 -translate-y-1/2 bg-line lg:block" aria-hidden="true"></li>
+
+    {steps.map(([name, text]: string[], i: number) => {
+      const down = i % 2 === 1;
+      return (
+        <li class="relative flex w-full max-w-[280px] flex-col items-center gap-3 lg:block lg:h-[480px] lg:w-[204px]">
+          <h3 class:list={["text-lg lg:text-[20px] font-medium leading-7 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:whitespace-nowrap", headingPos[i]]}>
+            Step {i + 1}: {name}
+          </h3>
+
+          <div class:list={[
+            "flex items-center gap-[15px] lg:absolute lg:inset-x-0",
+            down ? "flex-col-reverse lg:top-[calc(50%+45px)]" : "flex-col lg:bottom-[calc(50%+45px)]",
+          ]}>
+            <p class="text-base lg:text-lg leading-7 text-muted">{text}</p>
+            <img src={`/images/icons/${prefix}-step-${i + 1}.svg`} alt="" />
+          </div>
+
+          <!-- Connector -->
+          <svg
+            class:list={[
+              "absolute left-1/2 hidden -translate-x-1/2 lg:block",
+              down ? "top-[calc(50%+12px)] rotate-180" : "bottom-[calc(50%+12px)]",
+            ]}
+            width="6" height="23" viewBox="0 0 6 23" fill="none" aria-hidden="true"
+          >
+            <path d="M2.66602 22.6665L3.16602 22.6665L3.16601 2.6665L2.66601 2.6665L2.16601 2.6665L2.16602 22.6665L2.66602 22.6665ZM2.66601 5.33317C4.13877 5.33317 5.33268 4.13926 5.33268 2.6665C5.33268 1.19374 4.13877 -0.000162189 2.66601 -0.000162125C1.19326 -0.00016206 -0.00065206 1.19374 -0.000651995 2.6665C-0.000651931 4.13926 1.19326 5.33317 2.66601 5.33317Z" fill="#0D1018" />
+          </svg>
+
+          <!-- Dot on the line -->
+          <svg class="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="11.5" fill="white" stroke="#0D1018" />
+            <circle cx="12" cy="12" r="9" fill="#0D1018" />
+          </svg>
+        </li>
+      );
+    })}
   </ol>
-  <div class="hidden lg:block h-16"></div>
 </section>

@@ -16,7 +16,7 @@ const { title, text, image, button = 'Let’s Talk!', form = false, rating = tru
       <div class="max-w-[460px]">
         <h1 class="text-[26px] leading-[31px] font-bold sm:text-3xl sm:leading-tight lg:text-[42px] lg:leading-[60px]">{title}</h1>
         <p class="my-5 leading-7 lg:my-[25px]">{text}</p>
-        <a href="/contact" class="btn !bg-white !text-heading">{button}</a>
+        {button && <a href="/contact" class="btn !bg-white !text-heading">{button}</a>}
         {rating && (
           <>
             <p class="mt-6 text-[16px] leading-[16px] lg:mt-[40px]"><img src="/images/icons/stars.svg" alt="5 stars" class="inline mr-[10px]" />4.9/5 (1,200+ Review)</p>
