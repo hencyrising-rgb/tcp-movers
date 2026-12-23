@@ -2,7 +2,7 @@
 const { items } = Astro.props;
 ---
 
-<div class="grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
+<div class="grid gap-[18px] md:gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
   {items.map((s: any) => (
     <a href={s.href} class="card p-[20px]">
       <img src={s.image} alt={s.title} />

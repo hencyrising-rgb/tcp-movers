@@ -39,7 +39,7 @@ const activeClass = " text-heading font-semibold";
     <!-- Desktop Navigation -->
     <nav class="hidden lg:flex items-center gap-[30px] text-[14px] md:text-[18px] md:leading-[18px] text-body">
       <!-- Services -->
-      <details class="relative group">
+      <details id="desktop-services-menu" class="relative group">
         <summary
           class:list={[
             navClass,
@@ -305,6 +305,17 @@ const activeClass = " text-heading font-semibold";
   menuBtn?.addEventListener("click", openMenu);
   closeBtn?.addEventListener("click", closeMenu);
   overlay?.addEventListener("click", closeMenu);
+
+  const desktopServicesMenu = document.getElementById("desktop-services-menu");
+  document.addEventListener("pointerdown", (event) => {
+    if (
+      desktopServicesMenu instanceof HTMLDetailsElement &&
+      event.target instanceof Node &&
+      !desktopServicesMenu.contains(event.target)
+    ) {
+      desktopServicesMenu.open = false;
+    }
+  }, true);
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {

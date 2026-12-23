@@ -48,17 +48,26 @@ const services = [
     What Specialty Service Does Our Third-Party Providers?
   </h2>
 
-  <div class="flex flex-wrap justify-center gap-[30px]">
+  <div class="flex flex-wrap justify-center gap-[20px]">
     {services.map((s, i) => (
-      <article class="w-full border-[6px] border-line bg-white p-[15px] sm:w-[calc((100%-30px)/2)] lg:w-[calc((100%-60px)/3)]">
+      <article class="w-full border-[6px] border-line bg-white p-[15px] sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]">
         <img
           src={`/images/icons/handyman-extra-${i + 1}.svg`}
           alt={s.title}
+          class="block h-auto w-full"
         />
-        <h3 class="mt-[20px] text-[18px] font-semibold leading-[26px]">{s.title}</h3>
-        {s.subtitle && <p class="text-sm leading-6 text-muted">{s.subtitle}</p>}
-        <ul class="mt-[15px] list-disc space-y-[15px] pl-[20px] text-sm leading-[24px] text-muted">
-          {s.points.map((point) => <li>{point}</li>)}
+
+        <h3 class="mt-[17px] text-[18px] font-semibold leading-[26px] text-heading">
+          {s.title}
+        </h3>
+        {s.subtitle && <p class="text-sm leading-[24px] text-muted">{s.subtitle}</p>}
+
+        <ul class="mt-[10px] space-y-[15px] text-sm leading-[24px] text-muted">
+          {s.points.map((point) => (
+            <li class="relative pl-[21px] before:absolute before:left-[8px] before:top-[10px] before:size-[4px] before:rounded-full before:bg-muted">
+              {point}
+            </li>
+          ))}
         </ul>
       </article>
     ))}
