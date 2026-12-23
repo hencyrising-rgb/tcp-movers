@@ -1,0 +1,32 @@
+---
+const fields = [
+  { label: "Name", name: "name", type: "text", placeholder: "Enter Your Name" },
+  { label: "Email Address", name: "email", type: "email", placeholder: "Enter Email Address" },
+  { label: "Phone Number", name: "phone", type: "tel", placeholder: "Enter Your Phone Number" },
+] as const;
+---
+
+<form class="w-full max-w-[400px] border-[5px] border-[#A0A1A5] bg-white p-[25px] text-left text-heading">
+  <h2 class="mb-[20px] text-[22px] leading-[32px] font-semibold sm:text-2xl sm:leading-[34px]">
+    Make the right move! Get your free quote
+  </h2>
+
+  <div class="space-y-[15px]">
+    {fields.map((f) => (
+      <label class="block text-base leading-[26px]">
+        {f.label}
+        <input
+          name={f.name}
+          type={f.type}
+          placeholder={f.placeholder}
+          required
+          class="mt-[10px] block h-[48px] w-full border-4 border-line px-[11px] text-base placeholder:text-body"
+        />
+      </label>
+    ))}
+  </div>
+
+  <button type="submit" class="mt-[25px] h-[50px] w-[152px] cursor-pointer bg-[#1D2027] text-[20px] text-white">
+    Contact Us
+  </button>
+</form>

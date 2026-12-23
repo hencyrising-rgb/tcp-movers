@@ -20,8 +20,8 @@ export const pages: Record<string, P> = {
       "Moving to a new home? Let us handle everything from packing to unpacking so you can relax and enjoy the journey.",
     aboutTitle: "Moving Made Easy with TPC Movers",
     about: [
-      "At TPC Movers, we know that moving to a new home is a major life event, filled with both excitement and stress. That’s why we provide expert home moving services in Cyprus and internationally.",
-      "From meticulous packing to secure transportation, our dedicated team is committed to delivering top-tier moving services.",
+      "At TPC Movers, we know that moving to a new home is a major life event, filled with both excitement and stress. That’s why we provide expert home moving services in Cyprus and internationally, ensuring a hassle-free experience from start to finish. With nearly a decade of experience, we have helped countless families and individuals relocate smoothly, handling every aspect of the move with care, professionalism, and efficiency.",
+      "From meticulous packing to secure transportation, our dedicated team is committed to delivering top-tier moving services. We treat your belongings as if they were our own, ensuring they arrive at your new home safely and on time. No matter the size or complexity of your move, our expertise guarantees a seamless transition so you can focus on settling into your new space with peace of mind.",
     ],
     whyTitle: "Why Choose TPC Movers for Your Home Move?",
     why: [

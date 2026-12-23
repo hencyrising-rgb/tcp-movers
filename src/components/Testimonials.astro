@@ -1,13 +1,25 @@
 ---
 const reviews = [
-  ['David Miller', 'New York, USA', 'Professional movers handled everything carefully and made our move stress-free.'],
-  ['Sarah Johnson', 'Los Angeles, USA', 'Friendly staff packed everything carefully and delivered perfectly on scheduled time.'],
-  ['Michael Brown', 'Chicago, USA', 'Highly recommended movers with fair pricing, smooth communication, and helpful service.'],
+  [
+    "David Miller",
+    "New York, USA",
+    "Professional movers handled everything carefully and made our move stress-free.",
+  ],
+  [
+    "Sarah Johnson",
+    "Los Angeles, USA",
+    "Friendly staff packed everything carefully and delivered perfectly on scheduled time.",
+  ],
+  [
+    "Michael Brown",
+    "Chicago, USA",
+    "Highly recommended movers with fair pricing, smooth communication, and helpful service.",
+  ],
 ];
 
 const {
-  title = 'What Our Customers Say',
-  sub = 'Real reviews from customers who trusted us with their home move.',
+  title = "What Our Customers Say",
+  sub = "Real reviews from customers who trusted us with their home move.",
   items = reviews,
 } = Astro.props;
 
@@ -21,60 +33,140 @@ const slides = [...items, ...items];
   <div class="relative mt-[30px]">
     <div class="swiper reviews">
       <div class="swiper-wrapper">
-        {slides.map(([name, info, text, source = 'google', avatar], i) => (
+        {slides.map(([name, info, text, source = "google", avatar], i) => (
           <article class="swiper-slide !h-auto min-h-[258px] border-[6px] border-line bg-white p-5">
             <div class="flex items-center gap-[15px]">
               <img
-                src={avatar ?? `/images/reviews/user-${(i % items.length) + 1}.jpg`}
+                src={
+                  avatar ?? `/images/reviews/user-${(i % items.length) + 1}.jpg`
+                }
                 alt={name}
                 class="size-[60px] shrink-0 rounded-full object-cover"
               />
               <div>
-                <p class="text-base font-semibold leading-6">{name}</p>
-                <p class="text-sm leading-6 text-muted">{info}</p>
+                <p class="text-base font-semibold leading-[18px]">{name}</p>
+                <p class="mt-[10px] text-sm leading-[14px] text-muted">
+                  {info}
+                </p>
               </div>
-              <img src={`/images/icons/${source}.svg`} alt={source} class="ml-auto size-8" />
+              <img
+                src={`/images/icons/${source}.svg`}
+                alt={source}
+                class="ml-auto size-8"
+              />
             </div>
 
             <img src="/images/icons/stars.svg" alt="5 stars" class="mt-5 h-4" />
-            <p class="mt-3 text-base leading-7 text-muted lg:text-lg">{text}</p>
+            <p class="mt-[10px] text-base leading-7 text-muted lg:text-lg">
+              {text}
+            </p>
           </article>
         ))}
       </div>
     </div>
 
     <button
-      class="reviews-prev absolute -left-3 top-1/2 z-10 flex size-[42px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_4px_20px_#0D10181F] min-[1320px]:-left-[66px]"
+      class="reviews-prev absolute -left-3 top-1/2 z-10 flex size-[42px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0px_3px_22px_0px_#0D10181F] min-[1320px]:-left-[66px]"
       aria-label="Previous review"
     >
-      <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
-        <path d="M6.5 1 1.5 6l5 5" stroke="currentColor" stroke-width="1.5" />
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <use xlink:href="#stroke0_533_709" fill="#0D1018" />
+        <mask
+          id="stroke1_533_709"
+          maskUnits="userSpaceOnUse"
+          x="5"
+          y="2"
+          width="9"
+          height="15"
+          fill="black"
+        >
+          <rect fill="white" x="5" y="2" width="9" height="15" />
+          <use xlink:href="#stroke0_533_709" />
+        </mask>
+        <path
+          d="M5.69892 9.41774C5.58188 9.53493 5.51614 9.69378 5.51614 9.85941C5.51614 10.025 5.58188 10.1839 5.69892 10.3011L11.9489 16.5511C12.0674 16.6615 12.2241 16.7216 12.386 16.7187C12.5479 16.7159 12.7024 16.6503 12.8169 16.5358C12.9315 16.4213 12.997 16.2668 12.9999 16.1048C13.0028 15.9429 12.9427 15.7862 12.8323 15.6677L7.02392 9.85941L12.8323 4.05108C12.9427 3.9326 13.0028 3.77589 12.9999 3.61397C12.997 3.45206 12.9315 3.29757 12.8169 3.18306C12.7024 3.06855 12.5479 3.00295 12.386 3.0001C12.2241 2.99724 12.0674 3.05734 11.9489 3.16774L5.69892 9.41774Z"
+          stroke-width="0.4"
+          stroke="#0D1018"
+          mask="url(#stroke1_533_709)"
+        />
+        <defs>
+          <path
+            id="stroke0_533_709"
+            d="M5.69892 9.41774C5.58188 9.53493 5.51614 9.69378 5.51614 9.85941C5.51614 10.025 5.58188 10.1839 5.69892 10.3011L11.9489 16.5511C12.0674 16.6615 12.2241 16.7216 12.386 16.7187C12.5479 16.7159 12.7024 16.6503 12.8169 16.5358C12.9315 16.4213 12.997 16.2668 12.9999 16.1048C13.0028 15.9429 12.9427 15.7862 12.8323 15.6677L7.02392 9.85941L12.8323 4.05108C12.9427 3.9326 13.0028 3.77589 12.9999 3.61397C12.997 3.45206 12.9315 3.29757 12.8169 3.18306C12.7024 3.06855 12.5479 3.00295 12.386 3.0001C12.2241 2.99724 12.0674 3.05734 11.9489 3.16774L5.69892 9.41774Z"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+          />
+        </defs>
       </svg>
     </button>
     <button
       class="reviews-next absolute -right-3 top-1/2 z-10 flex size-[42px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_4px_20px_#0D10181F] min-[1320px]:-right-[66px]"
       aria-label="Next review"
     >
-      <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
-        <path d="m1.5 1 5 5-5 5" stroke="currentColor" stroke-width="1.5" />
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <use xlink:href="#stroke0_533_713" fill="#0D1018" />
+        <mask
+          id="stroke1_533_713"
+          maskUnits="userSpaceOnUse"
+          x="5"
+          y="2"
+          width="9"
+          height="15"
+          fill="black"
+        >
+          <rect fill="white" x="5" y="2" width="9" height="15" />
+          <use xlink:href="#stroke0_533_713" />
+        </mask>
+        <path
+          d="M13.3011 9.41774C13.4181 9.53493 13.4839 9.69378 13.4839 9.85941C13.4839 10.025 13.4181 10.1839 13.3011 10.3011L7.05108 16.5511C6.9326 16.6615 6.77589 16.7216 6.61397 16.7187C6.45206 16.7159 6.29757 16.6503 6.18306 16.5358C6.06855 16.4213 6.00295 16.2668 6.0001 16.1048C5.99724 15.9429 6.05734 15.7862 6.16774 15.6677L11.9761 9.85941L6.16774 4.05108C6.05734 3.9326 5.99724 3.77589 6.0001 3.61397C6.00295 3.45206 6.06855 3.29757 6.18306 3.18306C6.29757 3.06855 6.45206 3.00295 6.61397 3.0001C6.77589 2.99724 6.9326 3.05734 7.05108 3.16774L13.3011 9.41774Z"
+          stroke-width="0.4"
+          stroke="#0D1018"
+          mask="url(#stroke1_533_713)"
+        />
+        <defs>
+          <path
+            id="stroke0_533_713"
+            d="M13.3011 9.41774C13.4181 9.53493 13.4839 9.69378 13.4839 9.85941C13.4839 10.025 13.4181 10.1839 13.3011 10.3011L7.05108 16.5511C6.9326 16.6615 6.77589 16.7216 6.61397 16.7187C6.45206 16.7159 6.29757 16.6503 6.18306 16.5358C6.06855 16.4213 6.00295 16.2668 6.0001 16.1048C5.99724 15.9429 6.05734 15.7862 6.16774 15.6677L11.9761 9.85941L6.16774 4.05108C6.05734 3.9326 5.99724 3.77589 6.0001 3.61397C6.00295 3.45206 6.06855 3.29757 6.18306 3.18306C6.29757 3.06855 6.45206 3.00295 6.61397 3.0001C6.77589 2.99724 6.9326 3.05734 7.05108 3.16774L13.3011 9.41774Z"
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+          />
+        </defs>
       </svg>
     </button>
   </div>
 </section>
 
 <script>
-  import Swiper from 'swiper';
-  import { Autoplay, Navigation } from 'swiper/modules';
-  import 'swiper/css';
+  import Swiper from "swiper";
+  import { Autoplay, Navigation } from "swiper/modules";
+  import "swiper/css";
 
-  new Swiper('.reviews', {
+  new Swiper(".reviews", {
     modules: [Autoplay, Navigation],
     loop: true,
     speed: 600,
     slidesPerView: 1,
     spaceBetween: 30,
-    autoplay: { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true },
-    navigation: { prevEl: '.reviews-prev', nextEl: '.reviews-next' },
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+    navigation: { prevEl: ".reviews-prev", nextEl: ".reviews-next" },
     breakpoints: {
       640: { slidesPerView: 2 },
       1024: { slidesPerView: 3 },

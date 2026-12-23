@@ -5,8 +5,10 @@ const { items } = Astro.props;
 <div class="grid gap-[30px] sm:grid-cols-2 lg:grid-cols-3">
   {items.map((s: any) => (
     <a href={s.href} class="card p-[20px]">
-      <img src={s.image} alt={s.title}/>
-      <h3 class="mt-5 font-medium text-base md:text-[18px] md:leading-[28px]">{s.title}</h3>
+      <img src={s.image} alt={s.title} />
+      <h3 class="mt-5 font-medium text-base md:text-[18px] md:leading-[28px]">
+        {s.title}
+      </h3>
       <span class="flex items-center font-medium gap-[5px] mt-[5px] text-xs uppercase text-body leading-[22px]">
         Read more
         <svg
