@@ -279,7 +279,7 @@ export const pages: Record<string, P> = {
     list: {
       title: "Unrivalled Man & Van Service Guarantee",
       intro:
-        "At TPC Movers, we guarantee the highest quality of man and van services that you could ever ask for. With our dedicated team, we'll ensure your move is as smooth and stress-free as possible. Whether you need something moved across Limassol or further afield, our experienced drivers will take the utmost care in getting your items safely from A to B. We also promise outstanding customer service so any questions or queries are addressed immediately with knowledgeable answers. Or you can select different segments as needed:",
+        "We guarantee the highest quality of man and van services that you could ever ask for. With our dedicated team, we’ll ensure your move is as smooth and stress-free as possible. Whether you need something moved across Limassol or further afield, our experienced drivers will take the utmost care in getting your items safely from A to B. We also promise outstanding customer service so any questions or queries are addressed immediately with knowledgeable answers.",
       items: [
         "Suitable for Small Scale or Partial Moves",
         "Reliable Services at Affordable Prices",
@@ -293,7 +293,7 @@ export const pages: Record<string, P> = {
     },
     faq: [
       "Help To Get Help With Small Moves?|You can book Man & Van services online for assistance with local small transport needs. Professional movers and vans are available to help with packing, loading, unloading and transportation of belongings. The service provider will handle all aspects of the move for you.",
-      "Why To Hire A Small Moves Service?|Add the answer here.",
+      "Why To Hire A Small Moves Service?|A small moves service is an affordable way to move a few items without booking a full relocation. Our movers and vans handle pickup, safe transport and delivery, saving you time and effort.",
     ],
     related: [1, 2, 3],
   },
@@ -351,7 +351,7 @@ export const pages: Record<string, P> = {
   h: "Expert Support for a Smooth Moving Experience",
 
   intro:
-    "Moving involves more than just transporting boxes. Our trusted specialists provide expert assistance with installations, repairs, furniture assembly, and other specialty services to make your move seamless.",
+    "Moving involves more than just transporting boxes-it requires expert handling of installations, repairs, and specialty services. ",
 
   aboutTitle: "Expert Support for a Smooth Moving Experience",
 

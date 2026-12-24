@@ -32,6 +32,7 @@ const badges = [
     text={p.intro}
     image={`/images/hero/${slug}.jpg`}
     mobileImage={`/images/hero/mobile/${slug}.jpg`}
+    contentWidth={slug === "vehicle-transport" ? "max-w-[487px]" : undefined}
   />
   {slug === "home-moving" && (
     <div class="container-x relative z-10 mt-6 xl:-mt-[69px]">
@@ -94,7 +95,7 @@ const badges = [
   {slug !== "vehicle-transport" && slug !== "handyman" && p.extra && (
     <FeatureCards
       cols={2}
-      gap={slug === "storage" ? "gap-[20px]" : undefined}
+      gap={slug === "storage" ? "gap-x-[20px] gap-y-[30px]" : undefined}
       title={p.extra.title}
       items={cards(p.extra.items, "extra")}
       titleClass="!text-[24px] !leading-[24px]"
@@ -106,10 +107,14 @@ const badges = [
 
 {p.list && slug !== "office-relocation" && slug !== "handyman" && (
     <section class="section container-x grid items-center gap-10 lg:grid-cols-2">
-      <img src={`/images/${slug}/list.jpg`} alt={p.list.title} />
+      <img src={`/images/${slug}/list.jpg`} alt={p.list.title} class="w-[100%]"/>
       <div>
         <h2 class="mb-[15px] text-[22px] md:text-[24px] md:leading-[24px] font-bold">{p.list.title}</h2>
-        <p class="mb-[25px]  text-base md:text-[20px] md:leading-[30px] text-muted">{p.list.intro}</p>
+       <div class="mb-[25px] space-y-[15px] text-base md:text-[20px] md:leading-[30px] text-muted">
+  {p.list.intro.split(/\s*(?=Or you can select)/).map((t) => (
+    <p>{t}</p>
+  ))}
+</div>
         <ul class="space-y-[20px] text-muted text-base md:text-[20px] md:leading-[20px]">
           {p.list.items.map((t) => (
             <li class="flex gap-[8px]">
@@ -136,14 +141,14 @@ const badges = [
 {p.faq && (
   <section class="section container-x">
     <div class="mx-auto max-w-[830px]">
-      <h2 class="title mb-[30px] text-center">Frequently Asked Question</h2>
+      <h2 class="title mb-[35px] text-center">Frequently Asked Question</h2>
 
       <div class="space-y-[35px]">
         {p.faq.map((f, i) => {
           const [question, answer] = f.split("|");
           return (
             <details name="faq" open={i === 0} class="group">
-              <summary class="flex min-h-[70px] cursor-pointer list-none items-center justify-between gap-4 border-[6px] border-line bg-white px-[24px] py-3 text-muted group-open:border-heading group-open:bg-heading group-open:text-white [&::-webkit-details-marker]:hidden">
+              <summary class="flex min-h-[70px] cursor-pointer list-none items-center justify-between gap-4 border-[6px] border-line bg-white px-[30px] py-3 text-muted group-open:border-heading group-open:bg-heading group-open:text-white [&::-webkit-details-marker]:hidden">
                 <span class="text-base font-semibold leading-7 sm:text-[20px]">{question}</span>
 
                 <svg class="shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

@@ -1,5 +1,5 @@
 ---
-const { title, image, titleClass = "text-[24px] leading-[34px]", badge = false } = Astro.props;
+const { title, image, titleClass = "text-[24px] leading-[34px]" } = Astro.props;
 ---
 <section class="section container-x grid items-center gap-4 lg:grid-cols-2 lg:gap-[30px]">
   <div>
@@ -7,21 +7,7 @@ const { title, image, titleClass = "text-[24px] leading-[34px]", badge = false }
     <slot />
   </div>
 
-  <div class="relative mx-auto w-fit">
+  <div>
     <img src={image} alt={title} />
-
-    {badge && (
-      <div class="absolute -bottom-4 left-0 flex items-center gap-3 rounded-[14px] bg-white p-3 shadow-[0_8px_30px_#0D10181F] sm:-bottom-5 sm:gap-[14px] sm:p-[14px] lg:-left-6">
-        <span class="flex size-[36px] shrink-0 items-center justify-center rounded-full bg-heading sm:size-[44px]">
-          <svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true">
-            <path d="M10 0 1 3.5v6.8c0 5.4 3.8 9.8 9 11.7 5.2-1.9 9-6.3 9-11.7V3.5L10 0Z" fill="white" />
-            <path d="m6 10.8 2.8 2.8L14.2 8" stroke="#0D1018" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <p class="text-sm leading-[20px] text-body sm:text-base sm:leading-[22px]">
-          Your Move,<br />Our Responsibility
-        </p>
-      </div>
-    )}
   </div>
 </section>

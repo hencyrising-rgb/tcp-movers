@@ -1,6 +1,6 @@
 ---
 import ServiceForm from "./ServiceForm.astro";
-const { title, text, image, mobileImage, button = 'Let’s Talk!', form = false, rating = true, heightClass } = Astro.props;
+const { title, text, image, mobileImage, button = 'Let’s Talk!', form = false, rating = true, heightClass, contentWidth = "max-w-[460px]" } = Astro.props;
 ---
 <section class:list={["relative isolate flex min-h-[460px] items-center overflow-hidden bg-heading text-white sm:min-h-[520px]", heightClass ?? (form ? "lg:min-h-[46vw]" : "lg:min-h-[36vw]")]}>
   <picture class="absolute inset-0 -z-20 block">
@@ -16,7 +16,7 @@ const { title, text, image, mobileImage, button = 'Let’s Talk!', form = false,
   <div class="absolute inset-y-0 left-0 -z-10 hidden w-3/5 bg-gradient-to-r from-heading via-heading/70 to-transparent lg:block xl:hidden" aria-hidden="true"></div>
 
   <div class:list={['container-x grid items-center gap-8 py-10 sm:py-14 lg:py-10', form && 'lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]']}>
-    <div class="mx-auto max-w-[460px] text-center lg:mx-0 lg:text-left">
+<div class:list={["mx-auto text-center lg:mx-0 lg:text-left", contentWidth]}>
       <h1 class="text-[26px] leading-[31px] font-bold sm:text-3xl sm:leading-tight lg:text-[34px] lg:leading-[48px] xl:text-[42px] xl:leading-[60px] text-[#F3F3F4 ]">{title}</h1>
       <p class="mx-auto my-5 max-w-[382px] leading-7 text-line lg:mx-0 lg:my-[25px]">{text}</p>
       {button && <a href="/contact" class="btn !bg-white !text-heading">{button}</a>}
