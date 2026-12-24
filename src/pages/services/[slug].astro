@@ -34,7 +34,7 @@ const badges = [
     mobileImage={`/images/hero/mobile/${slug}.jpg`}
   />
   {slug === "home-moving" && (
-    <div class="container-x relative z-10 mt-6 xl:-mt-[62px]">
+    <div class="container-x relative z-10 mt-6 xl:-mt-[69px]">
       <ul class="grid border-[5px] border-line bg-white sm:grid-cols-2 lg:min-h-[124px] lg:grid-cols-[276fr_305fr_305fr_274fr] lg:py-[30px]">
         {badges.map((b, i) => {
           const [title, text] = b.split("|");
@@ -54,7 +54,6 @@ const badges = [
               <img
                 src={`/images/icons/badge-${i + 1}.svg`}
                 alt=""
-                class="mt-[5px] shrink-0"
               />
               <div>
                 <p class="text-base font-semibold leading-[18px]">{title}</p>
@@ -69,13 +68,13 @@ const badges = [
     </div>
   )}
   <Testimonials />
-  <ImageText title={p.aboutTitle} image={`/images/${slug}/about.jpg`}>
-    <div class="space-y-[15px] text-base md:text-[20px] md:leading-[30px] text-muted">
-      {p.about.map((t) => (
-        <p>{t}</p>
-      ))}
-    </div>
-  </ImageText>
+ <ImageText title={p.aboutTitle} image={`/images/${slug}/about.jpg`} badge={slug === "home-moving"}>
+  <div class="space-y-[15px] text-base md:text-[20px] md:leading-[30px] text-muted">
+    {p.about.map((t) => (
+      <p>{t}</p>
+    ))}
+  </div>
+</ImageText>
   <FeatureCards title={p.whyTitle} items={cards(p.why, "why")} />
 {slug === "vehicle-transport" && p.extra && (
   <FeatureCards

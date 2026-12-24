@@ -7,11 +7,11 @@ import QuoteForm from "../components/QuoteForm.astro";
 import { services } from "../data/site";
 import "leaflet/dist/leaflet.css";
 const van = [
-  { label: 'Packing', pos: 'left-[1.9%] ' },
-  { label: 'Loading', pos: 'left-[15%] ' },
-  { label: 'Loading in Trolley', pos: 'left-[32.6%] ' },
-  { label: 'Transporting', pos: 'left-[55.5%]' },
-  { label: 'Truck Loading', pos: 'left-[77.2%]' },
+  { label: 'Packing', pos: 'left-[1.9%] w-[5.6%]' },
+  { label: 'Loading', pos: 'left-[15%] w-[8%]' },
+  { label: 'Loading in Trolley', pos: 'left-[32.6%] w-[13.6%]' },
+  { label: 'Transporting', pos: 'left-[55.5%] w-[14.8%]' },
+  { label: 'Truck Loading', pos: 'left-[77.2%] w-[22.1%]' },
 ];
 ---
 
@@ -57,9 +57,14 @@ const van = [
 
     <!-- Desktop -->
     <div class="hidden lg:block mt-[35px]">
-      <div class="relative h-[131px]" aria-hidden="true">
-        {van.map((v, i) => (
-          <img src={`/images/van/step-${i + 1}.png`} alt="" class:list={['absolute bottom-0 h-auto', v.pos]} />
+      <div class="relative h-[131px] w-full" aria-hidden="true">
+        {[[1.9, 5.6], [15, 8], [32.6, 13.6], [55.5, 14.8], [77.2, 22]].map(([left, width], i) => (
+          <img
+            src={`/images/van/step-${i + 1}.png`}
+            alt=""
+            class="absolute bottom-0 h-auto"
+            style={`left: ${left}%; width: ${width}%;`}
+          />
         ))}
       </div>
 
@@ -115,7 +120,7 @@ const van = [
   <section class="relative isolate mt-[80px] md:mt-[110px]">
     <!-- Heading and form -->
     <div class="container-x relative z-10 grid items-start gap-8 pb-8 lg:pointer-events-none lg:grid-cols-[1fr_593px] lg:pb-0">
-      <div class="lg:pointer-events-auto lg:pt-[20px]">
+      <div class="xl:pointer-events-auto xl:pt-[20px]">
         <h2 class="title">Moving you toward your future</h2>
         <p class="mt-[15px] text-base leading-[30px] text-muted lg:text-[20px]">
           Endless Destinations and Projects

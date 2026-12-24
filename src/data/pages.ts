@@ -14,34 +14,34 @@ type P = {
 };
 // "Title|text"
 export const pages: Record<string, P> = {
-  "home-moving": {
-    h: "Stress-Free Home Moving – We Make It Easy!",
-    intro:
-      "Moving to a new home? Let us handle everything from packing to unpacking so you can relax and enjoy the journey.",
-    aboutTitle: "Moving Made Easy with TPC Movers",
-    about: [
-      "At TPC Movers, we know that moving to a new home is a major life event, filled with both excitement and stress. That’s why we provide expert home moving services in Cyprus and internationally, ensuring a hassle-free experience from start to finish. With nearly a decade of experience, we have helped countless families and individuals relocate smoothly, handling every aspect of the move with care, professionalism, and efficiency.",
-      "From meticulous packing to secure transportation, our dedicated team is committed to delivering top-tier moving services. We treat your belongings as if they were our own, ensuring they arrive at your new home safely and on time. No matter the size or complexity of your move, our expertise guarantees a seamless transition so you can focus on settling into your new space with peace of mind.",
-    ],
-    whyTitle: "Why Choose TPC Movers for Your Home Move?",
-    why: [
-      "Expert Movers|Skilled professionals ensure safe, efficient transportation of belongings.",
-      "Tailored Solutions|We customize moving plans to fit your specific needs, whether you're relocating locally or internationally.",
-      "Secure Packing|High-quality materials and expert techniques keep your valuables safe.",
-      "Timely Service|We ensure punctuality and efficiency.",
-      "Fair Pricing|Transparent rates with no hidden fees.",
-      "Complete Support|From planning to unpacking, we handle every detail.",
-    ],
-    procTitle: "Our Home Moving Process",
-    steps: [
-  'Free Estimate|Free consultation to assess needs and provide a fair estimate.',
-  'Pack & Prep|Expert packing with quality materials for stress-free moving.',
-  'Safe Transit|Expert loading, secure transport, modern trucks, safe delivery.',
-  'Drop & Set|Unloading, placement, and furniture assembly for easy settling.',
-  'After Support|We ensure satisfaction with seamless support after moving.',
-],
-    related: [1, 2, 3],
-  },
+ "home-moving": {
+  h: "Stress-Free Home Moving – We Make It Easy!",
+  intro:
+    "Moving to a new home? Let us handle everything from packing to unpacking so you can relax and enjoy the journey.",
+  aboutTitle: "Moving Made Easy with TPC Movers",
+  about: [
+    "At TPC Movers, we know that moving to a new home is a major life event, filled with both excitement and stress. That’s why we provide expert home moving services in Cyprus and internationally, ensuring a hassle-free experience from start to finish. With nearly a decade of experience, we have helped countless families and individuals relocate smoothly, handling every aspect of the move with care, professionalism, and efficiency.",
+    "From meticulous packing to secure transportation, our dedicated team is committed to delivering top-tier moving services. We treat your belongings as if they were our own, ensuring they arrive at your new home safely and on time. No matter the size or complexity of your move, our expertise guarantees a seamless transition so you can focus on settling into your new space with peace of mind.",
+  ],
+  whyTitle: "Why Choose TPC Movers for Your Home Move?",
+  why: [
+    "Expert Movers|Skilled professionals ensure safe, efficient transportation of belongings.",
+    "Tailored Solutions|We customize moving plans to fit your specific needs, whether you're relocating locally or internationally.",
+    "Secure Packing|High-quality materials and expert techniques keep your valuables safe throughout the moving process.",
+    "Timely Service|We ensure punctuality and efficiency, making your move quick, seamless, and hassle-free.",
+    "Fair Pricing|Transparent rates with no hidden fees, offering the best value for high-quality moving services.",
+    "Complete Support|From planning to unpacking, we handle every detail to make your transition effortless.",
+  ],
+  procTitle: "Our Home Moving Process",
+  steps: [
+    "Free Estimate|Free consultation to assess needs and provide a fair estimate.",
+    "Pack & Prep|Expert packing with quality materials for stress-free moving.",
+    "Safe Transit|Expert loading, secure transport, modern trucks, safe delivery.",
+    "Drop & Set|Unloading, placement, and furniture assembly for easy settling.",
+    "After Support|We ensure satisfaction with seamless support after moving.",
+  ],
+  related: [1, 2, 3],
+},
  "office-relocation": {
   h: "Effortless Office Relocation!",
 
